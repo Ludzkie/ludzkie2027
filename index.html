@@ -3,1120 +3,735 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027 My Wifey</title>
+  <title>Happy New Year 2027 — For My Wife</title>
   <style>
-    /* =====================================================================
-       COLOR TOKENS & BASE RESET
-       ===================================================================== */
     :root {
-      --bg-obsidian: #070408;
-      --bg-plum: #16040e;
-      --scarlet-bright: #ff2a55;
-      --scarlet-main: #e61c45;
-      --scarlet-deep: #b80f33;
-      --ruby-dark: #4a0414;
-      --pink-blush: #ffe6ee;
-      --pink-soft: #ffb3cc;
-      --pink-glow: #ff99bb;
-      --pink-neon: #ff6699;
-      --pink-rose: #ff4d88;
-      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      --bg: #070408;
+      --bg-glow: #280716;
+      --scarlet: #dc143c;
+      --ruby: #ff2a55;
+      --pink: #ff6699;
+      --blush: #ffb3cc;
+      --white: #fff0f5;
+      --border: rgba(255, 102, 153, 0.48);
     }
 
     * {
       box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-obsidian);
-      color: var(--pink-blush);
-      font-family: var(--mono);
-      touch-action: manipulation;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(220, 20, 60, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(255, 102, 153, 0.16), transparent 45%),
+        linear-gradient(160deg, #070408 0%, #14050c 50%, #070408 100%);
+      color: var(--white);
+      font-family: "Courier New", Courier, monospace;
+      overflow-x: hidden;
     }
 
-    /* =====================================================================
-       ATMOSPHERIC BACKGROUND LAYERS
-       ===================================================================== */
-    .vignette-bg {
+    /* Background Canvas for ASCII Fireworks & Sparkles */
+    #fxCanvas {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(230, 28, 69, 0.24) 0%, rgba(90, 10, 36, 0.28) 38%, rgba(7, 4, 8, 0.98) 82%),
-        radial-gradient(circle at 12% 16%, rgba(255, 102, 153, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 88% 18%, rgba(255, 77, 136, 0.16) 0%, transparent 46%);
-    }
-
-    .shimmer-beams {
-      position: fixed;
-      inset: -25%;
       z-index: 1;
-      pointer-events: none;
-      background:
-        linear-gradient(125deg, transparent 36%, rgba(255, 42, 85, 0.06) 44%, rgba(255, 153, 187, 0.1) 46%, transparent 52%),
-        linear-gradient(55deg, transparent 42%, rgba(255, 77, 136, 0.05) 48%, rgba(255, 179, 204, 0.08) 50%, transparent 56%);
-      animation: beamSweep 10s ease-in-out infinite alternate;
     }
 
-    @keyframes beamSweep {
-      0% { transform: translate(-4%, -2%); opacity: 0.7; }
-      100% { transform: translate(4%, 2%); opacity: 1; }
-    }
-
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-      display: block;
-    }
-
-    /* =====================================================================
-       DELICATE OUTER LACE BORDER FRAME
-       ===================================================================== */
-    .lace-frame {
-      position: fixed;
-      inset: 6px;
-      z-index: 3;
-      pointer-events: none;
-      border: 1px solid rgba(255, 102, 153, 0.28);
-      border-radius: 16px;
-      box-shadow: inset 0 0 22px rgba(255, 42, 85, 0.08);
-    }
-
-    /* =====================================================================
-       CLEAN VERTICAL FLEX LAYOUT (Prevents all mobile overlaps)
-       ===================================================================== */
+    /* Main Scroll-Safe Shell */
     .app-shell {
       position: relative;
-      z-index: 10;
+      z-index: 2;
+      min-height: 100dvh;
       width: 100%;
-      height: 100%;
-      height: 100dvh;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 12px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 14px 16px 14px;
-      overflow: hidden;
+      gap: 16px;
     }
 
-    /* --- TOP ZONE: Header + Champagne Flutes Row --- */
-    .top-zone {
+    /* Top Border & Header */
+    .top-bar {
       width: 100%;
-      max-width: 720px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
-      z-index: 12;
+      text-align: center;
     }
 
-    .lace-bar {
+    .lace-line {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: clamp(7.5px, 2vw, 11px);
-      color: rgba(255, 153, 187, 0.72);
-      text-shadow: 0 0 8px rgba(255, 42, 85, 0.65);
+      color: var(--pink);
+      font-size: clamp(10px, 2.7vw, 13px);
+      letter-spacing: 0.16em;
       white-space: nowrap;
       overflow: hidden;
-      gap: 6px;
-    }
-
-    .lace-bar .corner {
-      color: var(--pink-soft);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .lace-bar .dots {
-      overflow: hidden;
-      letter-spacing: 0.14em;
-      opacity: 0.7;
+      text-overflow: clip;
+      opacity: 0.85;
     }
 
     .header-title {
-      font-size: clamp(10px, 2.7vw, 14px);
+      font-size: clamp(12px, 3.6vw, 17px);
       font-weight: 700;
-      letter-spacing: clamp(0.1em, 0.45vw, 0.24em);
-      color: var(--pink-soft);
-      text-shadow: 0 0 10px rgba(255, 42, 85, 0.9), 0 0 22px rgba(255, 102, 153, 0.5);
-      white-space: nowrap;
-      text-align: center;
+      letter-spacing: 0.22em;
+      color: var(--blush);
+      text-shadow: 0 0 10px rgba(255, 42, 85, 0.7);
     }
 
-    .flutes-row {
+    /* Center Stage */
+    .stage {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 0 clamp(4px, 2vw, 18px);
-      pointer-events: none;
-    }
-
-    .champagne-ascii {
-      margin: 0;
-      white-space: pre;
-      font-size: clamp(6.5px, 1.8vw, 10.5px);
-      line-height: 1.08;
-      color: var(--pink-soft);
-      text-shadow: 0 0 8px rgba(255, 77, 136, 0.75);
-    }
-
-    .flute-left { animation: fluteL 4.6s ease-in-out infinite; }
-    .flute-right { animation: fluteR 5s ease-in-out infinite; }
-
-    @keyframes fluteL {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-    }
-    @keyframes fluteR {
-      0%, 100% { transform: translateY(0) rotate(5deg); }
-      50% { transform: translateY(-6px) rotate(-2deg); }
-    }
-
-    .fizz {
-      color: var(--pink-blush);
-      text-shadow: 0 0 8px var(--pink-neon), 0 0 14px var(--scarlet-bright);
-    }
-    .wine {
-      color: var(--scarlet-bright);
-      text-shadow: 0 0 8px rgba(255, 42, 85, 0.9);
-    }
-
-    /* --- CENTER ZONE: Envelope + 5 Orbiting Polaroids --- */
-    .center-stage {
-      position: relative;
       flex: 1;
-      width: 100%;
-      max-width: 720px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(16px, 3vh, 26px);
-      perspective: 1200px;
-      min-height: 0;
-    }
-
-    .orbit-anchor {
+      gap: 18px;
       position: relative;
-      width: min(88vw, 400px);
-      aspect-ratio: 1.52 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
 
-    /* Orbit layer centered directly on the envelope */
-    .orbit-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .orbit-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: clamp(54px, 15vw, 84px);
-      padding: 4px 4px 10px 4px;
-      background: linear-gradient(155deg, rgba(64, 8, 28, 0.95), rgba(20, 4, 12, 0.97));
-      border: 1px solid rgba(255, 179, 204, 0.8);
-      border-radius: 7px;
-      box-shadow:
-        0 0 14px rgba(255, 42, 85, 0.45),
-        0 8px 18px rgba(0, 0, 0, 0.8),
-        inset 0 0 10px rgba(255, 153, 187, 0.16);
-      will-change: transform, opacity;
-      transform: translate3d(-50%, -50%, 0);
-    }
-
-    .orbit-card::after {
-      content: attr(data-label);
-      display: block;
-      text-align: center;
-      font-size: clamp(6px, 1.5vw, 8px);
-      color: var(--pink-soft);
-      letter-spacing: 0.08em;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-
-    .orbit-photo-wrap {
-      position: relative;
+    /* CLOSED STATE: Envelope */
+    .envelope-view {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 4px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #590518 0%, #1d030c 100%);
-      border: 1px solid rgba(255, 102, 153, 0.4);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .orbit-photo-wrap img {
+    .app-shell.opened .envelope-view {
+      display: none;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: min(92vw, 390px);
+      aspect-ratio: 16 / 10.5;
+      background: linear-gradient(155deg, #b80f30 0%, #8f0a25 55%, #5c0517 100%);
+      border: 2px solid var(--pink);
+      border-radius: 14px;
+      box-shadow:
+        0 0 28px rgba(220, 20, 60, 0.45),
+        inset 0 0 18px rgba(255, 179, 204, 0.18);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .envelope-btn:hover,
+    .envelope-btn:active {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 0 38px rgba(255, 42, 85, 0.65),
+        inset 0 0 24px rgba(255, 179, 204, 0.26);
+    }
+
+    /* Clean CSS Flap Lines */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 42, 85, 0.42), rgba(143, 10, 37, 0.92));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1.5px solid rgba(255, 179, 204, 0.45);
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff85ad, #dc143c 65%, #7d0820 100%);
+      border: 2px solid var(--blush);
+      box-shadow: 0 0 20px rgba(255, 102, 153, 0.85);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: var(--white);
+      margin-top: 8px;
+      animation: pulseSeal 2.1s infinite ease-in-out;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .envelope-label {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      font-size: clamp(11px, 3vw, 13px);
+      letter-spacing: 0.2em;
+      color: var(--blush);
+      background: rgba(7, 4, 8, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 179, 204, 0.35);
+    }
+
+    .tap-pill {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: rgba(25, 7, 15, 0.78);
+      color: var(--white);
+      font-size: clamp(12px, 3.2vw, 14px);
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(220, 20, 60, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tap-pill:hover,
+    .tap-pill:active {
+      background: rgba(220, 20, 60, 0.32);
+      transform: scale(1.03);
+    }
+
+    /* OPENED STATE: Letter Card + Clean Photo Grid */
+    .opened-view {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .app-shell.opened .opened-view {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main Letter Card */
+    .letter-card {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(165deg, rgba(40, 8, 22, 0.96), rgba(16, 4, 10, 0.97));
+      border: 1.5px solid var(--pink);
+      border-radius: 18px;
+      padding: 20px 14px 22px;
+      box-shadow:
+        0 0 32px rgba(220, 20, 60, 0.38),
+        inset 0 0 22px rgba(255, 102, 153, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .card-kicker {
+      font-size: clamp(10px, 2.7vw, 12px);
+      letter-spacing: 0.22em;
+      color: var(--blush);
+      text-align: center;
+    }
+
+    /* Sharp Responsive ASCII Title */
+    .ascii-title-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 4px;
+      overflow: hidden;
+    }
+
+    .ascii-art {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      white-space: pre;
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-align: center;
+      color: var(--blush);
+      text-shadow:
+        0 0 8px rgba(255, 42, 85, 0.85),
+        0 0 18px rgba(220, 20, 60, 0.55);
+      max-width: 100%;
+      /* Automatically scales cleanly on mobile */
+      font-size: clamp(4.2px, 1.38vw, 8.8px);
+    }
+
+    .ascii-art.line-sub {
+      color: var(--pink);
+      font-size: clamp(6px, 2.15vw, 11.5px);
+    }
+
+    .divider {
+      width: 82%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+      opacity: 0.7;
+    }
+
+    .letter-message {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      font-size: clamp(12.5px, 3.3vw, 15px);
+      line-height: 1.65;
+      color: var(--white);
+      padding: 0 6px;
+    }
+
+    .letter-message .note-placeholder {
+      display: inline-block;
+      color: var(--blush);
+      font-style: italic;
+      opacity: 0.92;
+    }
+
+    .card-signoff {
+      font-size: clamp(11px, 2.8vw, 13px);
+      letter-spacing: 0.2em;
+      color: var(--pink);
+    }
+
+    /* Enlarged, Cleanly Aligned Photo Cards */
+    .photo-gallery {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      justify-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    @media (min-width: 640px) {
+      .photo-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .photo-card {
+      width: 100%;
+      max-width: 180px;
+      min-width: 140px;
+      background: rgba(24, 6, 14, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 8px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(220, 20, 60, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Make the 5th card centered neatly on 2-column mobile grid */
+    @media (max-width: 639px) {
+      .photo-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 180px;
+      }
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 9px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2b0917, #12040a);
+      border: 1px solid rgba(255, 179, 204, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--blush);
+      font-size: 12px;
+      position: relative;
+    }
+
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .orbit-fallback {
-      position: absolute;
-      inset: 0;
+    .photo-fallback {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 2px;
-      padding: 3px;
-      color: var(--pink-blush);
-      font-size: clamp(6.5px, 1.7vw, 8.5px);
-      background: radial-gradient(circle at 50% 35%, rgba(255, 42, 85, 0.35), rgba(20, 4, 12, 0.96));
-      text-shadow: 0 0 8px rgba(255, 102, 153, 0.85);
-    }
-
-    .orbit-photo-wrap.missing img { display: none; }
-    .orbit-photo-wrap.missing .orbit-fallback { display: flex; }
-
-    /* =====================================================================
-       3D SCARLET RED ENVELOPE (Solid explicit sizing, never collapses)
-       ===================================================================== */
-    .envelope-3d {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      z-index: 10;
-      background: linear-gradient(155deg, #ff2a55 0%, #dc143c 36%, #990a2a 72%, #590518 100%);
-      border: 2px solid var(--pink-soft);
-      box-shadow:
-        0 0 0 3px rgba(230, 28, 69, 0.38),
-        0 20px 38px rgba(0, 0, 0, 0.88),
-        0 0 32px rgba(255, 42, 85, 0.4),
-        inset 0 0 28px rgba(255, 179, 204, 0.18);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-      outline: none;
-    }
-
-    .envelope-3d:active:not(.opened) {
-      transform: scale(0.97);
-    }
-
-    .env-inner-border {
-      position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(255, 204, 224, 0.5);
-      border-radius: 8px;
-      pointer-events: none;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding-bottom: clamp(10px, 2.8vw, 18px);
-    }
-
-    .env-folds {
-      position: absolute;
-      inset: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-      background:
-        linear-gradient(to top right, rgba(74, 4, 20, 0.48) 49.5%, transparent 50%) bottom left / 50% 62% no-repeat,
-        linear-gradient(to top left, rgba(74, 4, 20, 0.48) 49.5%, transparent 50%) bottom right / 50% 62% no-repeat;
-    }
-
-    .env-flap-wrapper {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      z-index: 6;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
-    }
-
-    .env-flap-shape {
-      width: 100%;
-      height: 100%;
-      clip-path: polygon(0 0, 100% 0, 50% 96%);
-      background: linear-gradient(180deg, #ff4d88 0%, #e61c45 40%, #a80c2f 100%);
-      border-top: 2px solid var(--pink-blush);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding-top: clamp(8px, 2.2vw, 16px);
-    }
-
-    .env-flap-ascii {
-      color: var(--pink-blush);
-      font-size: clamp(8.5px, 2.4vw, 12.5px);
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-shadow: 0 0 10px rgba(255, 179, 204, 0.9);
-    }
-
-    .envelope-3d.opened .env-flap-wrapper {
-      transform: rotateX(172deg) translateY(-4px);
-      opacity: 0.2;
-    }
-
-    .env-ascii-badge {
-      text-align: center;
-      background: rgba(58, 4, 18, 0.78);
-      border: 1px solid rgba(255, 179, 204, 0.65);
-      border-radius: 6px;
-      padding: clamp(5px, 1.4vw, 8px) clamp(12px, 3vw, 20px);
-      box-shadow: 0 0 14px rgba(255, 42, 85, 0.4);
-      z-index: 4;
-    }
-
-    .env-ascii-line-1 {
-      font-size: clamp(9px, 2.6vw, 13px);
-      font-weight: 700;
-      color: var(--pink-blush);
-      letter-spacing: 0.14em;
-      text-shadow: 0 0 8px rgba(255, 102, 153, 0.9);
-      white-space: nowrap;
-    }
-
-    .env-ascii-line-2 {
-      font-size: clamp(7.5px, 2vw, 10px);
-      color: var(--pink-soft);
-      letter-spacing: 0.18em;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-
-    /* Glowing Heart Wax Seal */
-    .wax-seal {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 9;
-      width: clamp(50px, 13.5vw, 68px);
-      height: clamp(50px, 13.5vw, 68px);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, #ff99bb 0%, #ff2a55 44%, #990a2a 85%, #4a0414 100%);
-      border: 2px solid var(--pink-blush);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 0 0 3px rgba(255, 102, 153, 0.45),
-        0 6px 18px rgba(0, 0, 0, 0.65),
-        0 0 22px rgba(255, 42, 85, 0.85);
-      pointer-events: none;
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-      animation: sealPulse 2s ease-in-out infinite;
-    }
-
-    .wax-seal-heart {
-      font-size: clamp(20px, 5.4vw, 28px);
-      color: var(--pink-blush);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 102, 153, 0.95);
-      line-height: 1;
-    }
-
-    .seal-ring {
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      animation: spinRing 5.5s linear infinite;
-    }
-
-    .seal-ring span {
-      position: absolute;
-      font-size: 9px;
-      color: var(--pink-blush);
-      text-shadow: 0 0 8px var(--pink-neon);
-    }
-    .seal-ring span:nth-child(1) { top: -2px; left: 50%; transform: translateX(-50%); }
-    .seal-ring span:nth-child(2) { bottom: -2px; left: 50%; transform: translateX(-50%); }
-    .seal-ring span:nth-child(3) { left: -2px; top: 50%; transform: translateY(-50%); }
-    .seal-ring span:nth-child(4) { right: -2px; top: 50%; transform: translateY(-50%); }
-
-    @keyframes spinRing {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.06); }
-    }
-
-    .envelope-3d.opened .wax-seal {
-      transform: translate(-50%, -50%) scale(2.1) rotate(22deg);
-      opacity: 0;
-    }
-
-    .scene-opened .envelope-3d {
-      transform: translateY(150px) scale(0.62) rotateX(18deg);
-      opacity: 0.16;
-      pointer-events: none;
-    }
-
-    /* TAP / CLICK TO OPEN pill button (cleanly positioned below envelope) */
-    .open-pill-btn {
-      position: relative;
-      z-index: 15;
-      font-family: var(--mono);
-      font-size: clamp(10.5px, 2.7vw, 13.5px);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--pink-blush);
-      text-shadow: 0 0 10px rgba(255, 77, 136, 0.9);
-      background: rgba(74, 4, 20, 0.72);
-      border: 1px solid rgba(255, 179, 204, 0.65);
-      border-radius: 999px;
-      padding: 10px 22px;
-      box-shadow: 0 0 22px rgba(255, 42, 85, 0.4);
-      cursor: pointer;
-      animation: promptBounce 1.8s ease-in-out infinite;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    @keyframes promptBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    .scene-opened .open-pill-btn {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-    }
-
-    /* --- BOTTOM ZONE: Ticking Clock + Starburst + Replay Button --- */
-    .bottom-zone {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
-      flex-shrink: 0;
-      z-index: 12;
+      padding: 8px;
+      color: var(--blush);
+      font-size: 12px;
     }
 
-    .bottom-meta {
+    .photo-frame.missing img {
+      display: none;
+    }
+
+    .photo-frame.missing .photo-fallback {
+      display: flex;
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--pink);
+    }
+
+    /* Bottom Footer: Clock + Replay Button (No Collision) */
+    .bottom-bar {
       width: 100%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 0 6px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+      position: relative;
+      z-index: 6;
     }
 
     .clock-widget {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
-    .clock-svg {
-      width: clamp(46px, 11.5vw, 62px);
-      height: clamp(46px, 11.5vw, 62px);
-      filter: drop-shadow(0 0 8px rgba(255, 42, 85, 0.7));
+    .clock-face {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink);
+      background: radial-gradient(circle, rgba(220, 20, 60, 0.2), rgba(7, 4, 8, 0.92));
+      box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
+      position: relative;
     }
 
-    .clock-hand-hour {
-      transform-origin: 50% 50%;
-      animation: tickHour 24s linear infinite;
-    }
-    .clock-hand-min {
-      transform-origin: 50% 50%;
-      animation: tickMin 6s steps(12, end) infinite;
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: bottom center;
+      border-radius: 4px;
     }
 
-    @keyframes tickHour {
-      from { transform: rotate(330deg); }
-      to { transform: rotate(690deg); }
+    .hand.hour {
+      width: 2.5px;
+      height: 17px;
+      background: var(--blush);
+      margin-left: -1.25px;
     }
-    @keyframes tickMin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+
+    .hand.minute {
+      width: 2px;
+      height: 23px;
+      background: var(--white);
+      margin-left: -1px;
+    }
+
+    .hand.second {
+      width: 1.5px;
+      height: 26px;
+      background: var(--ruby);
+      margin-left: -0.75px;
+    }
+
+    .clock-dot {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--white);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
     .clock-year {
-      font-size: clamp(7.5px, 1.8vw, 9.5px);
-      color: var(--pink-soft);
-      letter-spacing: 0.18em;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--blush);
     }
 
     .replay-btn {
-      font-family: var(--mono);
-      font-size: clamp(10.5px, 2.7vw, 12.5px);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--pink-blush);
-      background: rgba(42, 4, 18, 0.92);
-      border: 1px solid rgba(255, 153, 187, 0.78);
+      padding: 11px 22px;
       border-radius: 999px;
-      padding: 10px 18px;
+      border: 1.5px solid var(--pink);
+      background: rgba(25, 7, 15, 0.88);
+      color: var(--white);
+      font-family: inherit;
+      font-size: clamp(11.5px, 3vw, 13.5px);
+      letter-spacing: 0.12em;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 42, 85, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s ease;
+      box-shadow: 0 0 16px rgba(220, 20, 60, 0.32);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .scene-opened .replay-btn {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
+    .replay-btn:hover,
     .replay-btn:active {
-      background: rgba(220, 20, 60, 0.95);
-    }
-
-    /* =====================================================================
-       REVEALED GREETING CARD (Auto-scaled ASCII banner, zero clipping)
-       ===================================================================== */
-    .reveal-card-overlay {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: min(94vw, 880px);
-      transform: translate(-50%, -44%) scale(0.5);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 25;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
-    }
-
-    .scene-opened .reveal-card-overlay {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .card-inner {
-      width: 100%;
-      background: radial-gradient(circle at 50% 42%, rgba(145, 12, 44, 0.96) 0%, rgba(56, 4, 20, 0.97) 66%, rgba(18, 4, 12, 0.98) 100%);
-      border: 1.5px solid rgba(255, 153, 187, 0.78);
-      border-radius: 18px;
-      padding: clamp(16px, 3.2vw, 28px) clamp(10px, 2.5vw, 24px);
-      box-shadow:
-        0 0 0 2px rgba(230, 28, 69, 0.4),
-        0 0 46px rgba(255, 42, 85, 0.5),
-        inset 0 0 36px rgba(255, 179, 204, 0.14);
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .card-tag {
-      font-size: clamp(8.5px, 2.2vw, 12.5px);
-      color: var(--pink-soft);
-      letter-spacing: clamp(0.08em, 0.3vw, 0.2em);
-      margin-bottom: clamp(10px, 2vh, 16px);
-      text-shadow: 0 0 10px rgba(255, 77, 136, 0.85);
-      white-space: nowrap;
-    }
-
-    .banner-fit-box {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      padding: 4px 0;
-    }
-
-    .banner-ascii {
-      margin: 0;
-      padding: 0;
-      white-space: pre;
-      font-family: var(--mono);
-      font-weight: 800;
-      font-size: 8px;
-      line-height: 1.08;
-      letter-spacing: 0;
-      background: linear-gradient(115deg, #ffe6ee 0%, #ff99bb 20%, #ff2a55 40%, #ffb3cc 56%, #e61c45 74%, #ff6699 90%, #ffe6ee 100%);
-      background-size: 240% 240%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmerText 4.5s linear infinite;
-      filter: drop-shadow(0 0 6px rgba(255, 77, 136, 0.55));
-      text-align: left;
-      display: inline-block;
-    }
-
-    @keyframes shimmerText {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
-    }
-
-    .card-sub {
-      margin-top: clamp(12px, 2vh, 18px);
-      font-size: clamp(9.5px, 2.5vw, 13.5px);
-      line-height: 1.5;
-      color: var(--pink-blush);
-      text-shadow: 0 0 10px rgba(255, 102, 153, 0.7);
-    }
-
-    .heart-beat {
-      color: var(--scarlet-bright);
-      display: inline-block;
-      animation: heartBeat 1.4s ease-in-out infinite;
-    }
-
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      20% { transform: scale(1.25); }
-      40% { transform: scale(1); }
-      60% { transform: scale(1.18); }
+      background: rgba(220, 20, 60, 0.35);
+      transform: scale(1.03);
     }
   </style>
 </head>
 <body>
-  <div class="vignette-bg"></div>
-  <div class="shimmer-beams"></div>
-  <canvas id="fx-canvas"></canvas>
-  <div class="lace-frame" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
-  <!-- MAIN CLEAN FLEX SHELL -->
-  <div class="app-shell">
-    <!-- TOP ZONE -->
-    <header class="top-zone">
-      <div class="lace-bar" aria-hidden="true">
-        <span class="corner">◆·♥·◆</span>
-        <span class="dots">· ✦ · ◈ · ♥ · ✦ · ◈ · ♥ · ✦ · ◈ · ♥ ·</span>
-        <span class="corner">◆·♥·◆</span>
-      </div>
-
-      <div class="header-title">✦ · ♥ · HAPPY NEW YEAR 2027 · ♥ · ✦</div>
-
-      <div class="flutes-row" aria-hidden="true">
-        <pre class="champagne-ascii flute-left">  <span class="fizz">° * o</span>
- <span class="fizz">o ✦ ° *</span>
-  \   /
-   \<span class="wine">░░</span>/
-    ║
-  ══╩══</pre>
-        <pre class="champagne-ascii flute-right"> <span class="fizz">o * °</span>
-<span class="fizz">* ° ✦ o</span>
-  \   /
-   \<span class="wine">░░</span>/
-    ║
-  ══╩══</pre>
-      </div>
+  <main class="app-shell" id="appShell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="lace-line">◆ ♥ ◆ · · ✦ · · ♥ · · ✦ · · ♥ · · ✦ · · ◆ ♥ ◆</div>
+      <div class="header-title">✦ ♥ HAPPY NEW YEAR 2027 ♥ ✦</div>
     </header>
 
-    <!-- CENTER STAGE: ENVELOPE + 5 ORBITING POLAROIDS -->
-    <main class="center-stage">
-      <div class="orbit-anchor" id="orbit-anchor">
-        <!-- 5 Orbiting Polaroids -->
-        <div class="orbit-layer" aria-hidden="true">
-          <div class="orbit-card" data-label="01 · ♥">
-            <div class="orbit-photo-wrap">
-              <img src="image1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('missing')" />
-              <div class="orbit-fallback"><span style="color:#ff6699;">♥</span><span>image1.jpg</span></div>
-            </div>
-          </div>
-          <div class="orbit-card" data-label="02 · ✦">
-            <div class="orbit-photo-wrap">
-              <img src="image2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('missing')" />
-              <div class="orbit-fallback"><span style="color:#ff99bb;">✦</span><span>image2.jpg</span></div>
-            </div>
-          </div>
-          <div class="orbit-card" data-label="03 · ♥">
-            <div class="orbit-photo-wrap">
-              <img src="image3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('missing')" />
-              <div class="orbit-fallback"><span style="color:#ff6699;">♥</span><span>image3.jpg</span></div>
-            </div>
-          </div>
-          <div class="orbit-card" data-label="04 · ✧">
-            <div class="orbit-photo-wrap">
-              <img src="image4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('missing')" />
-              <div class="orbit-fallback"><span style="color:#ffb3cc;">✧</span><span>image4.jpg</span></div>
-            </div>
-          </div>
-          <div class="orbit-card" data-label="05 · ♥">
-            <div class="orbit-photo-wrap">
-              <img src="image5.jpg" alt="Memory 5" onerror="this.parentElement.classList.add('missing')" />
-              <div class="orbit-fallback"><span style="color:#ff6699;">♥</span><span>image5.jpg</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3D Scarlet Red Envelope -->
-        <div class="envelope-3d" id="red-envelope" role="button" tabindex="0" aria-label="Open New Year Envelope">
-          <div class="env-folds"></div>
-
-          <div class="env-flap-wrapper">
-            <div class="env-flap-shape">
-              <div class="env-flap-ascii">✦ · ♥ · ✦</div>
-            </div>
-          </div>
-
-          <div class="env-inner-border">
-            <div class="env-ascii-badge">
-              <div class="env-ascii-line-1">♥ HAPPY NEW YEAR 2027 ♥</div>
-              <div class="env-ascii-line-2">FOR MY WIFEY</div>
-            </div>
-          </div>
-
-          <div class="wax-seal">
-            <div class="seal-ring" aria-hidden="true">
-              <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
-            </div>
-            <span class="wax-seal-heart">♥</span>
-          </div>
-        </div>
+    <!-- Main Stage -->
+    <section class="stage">
+      <!-- CLOSED: Red Envelope -->
+      <div class="envelope-view">
+        <button class="envelope-btn" id="openBtn" type="button" aria-label="Open your New Year card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+          <div class="envelope-label">FOR MY WIFE · 2027</div>
+        </button>
+        <button class="tap-pill" id="tapPill" type="button">♥ TAP / CLICK TO OPEN ♥</button>
       </div>
 
-      <button class="open-pill-btn" id="open-pill-btn" type="button">
-        ▼ &nbsp;TAP / CLICK TO OPEN&nbsp; ▼
-      </button>
-    </main>
+      <!-- OPENED: Letter + Photo Cards -->
+      <div class="opened-view" id="openedView">
+        <article class="letter-card">
+          <div class="card-kicker">══ ✦ ♥ FOR MY ONE &amp; ONLY · 2027 ♥ ✦ ══</div>
 
-    <!-- BOTTOM ZONE -->
-    <footer class="bottom-zone">
-      <div class="bottom-meta">
-        <div class="clock-widget" aria-hidden="true">
-          <svg class="clock-svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="rgba(40,4,16,0.7)" stroke="#ff99bb" stroke-width="2" stroke-dasharray="4 3" />
-            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,42,85,0.6)" stroke-width="1" />
-            <text x="50" y="19" text-anchor="middle" fill="#ffe6ee" font-size="11" font-family="monospace">12</text>
-            <text x="81" y="53" text-anchor="middle" fill="#ffb3cc" font-size="10" font-family="monospace">3</text>
-            <text x="50" y="87" text-anchor="middle" fill="#ffb3cc" font-size="10" font-family="monospace">6</text>
-            <text x="19" y="53" text-anchor="middle" fill="#ffb3cc" font-size="10" font-family="monospace">9</text>
-            <line class="clock-hand-hour" x1="50" y1="50" x2="50" y2="28" stroke="#ff6699" stroke-width="3" stroke-linecap="round" />
-            <line class="clock-hand-min" x1="50" y1="50" x2="50" y2="20" stroke="#ffe6ee" stroke-width="2" stroke-linecap="round" />
-            <circle cx="50" cy="50" r="3.5" fill="#ff2a55" />
-          </svg>
-          <span class="clock-year">2027</span>
-        </div>
-
-        <button class="replay-btn" id="replay-btn" type="button">↺ Replay / Close</button>
-      </div>
-
-      <div class="lace-bar" aria-hidden="true">
-        <span class="corner">◆·♥·◆</span>
-        <span class="dots">· ✦ · ◈ · ♥ · ✦ · ◈ · ♥ · ✦ · ◈ · ♥ ·</span>
-        <span class="corner">◆·♥·◆</span>
-      </div>
-    </footer>
-  </div>
-
-  <!-- REVEALED GREETING CARD -->
-  <section class="reveal-card-overlay" id="reveal-card" aria-live="polite">
-    <div class="card-inner">
-      <div class="card-tag">
-        ══ ✦ <span class="heart-beat">♥</span> FOR MY ONE &amp; ONLY · 2027 <span class="heart-beat">♥</span> ✦ ══
-      </div>
-
-      <div class="banner-fit-box" id="banner-fit-box">
-        <pre class="banner-ascii" id="banner-ascii" aria-label="Happy New Year My Wifey">██╗  ██╗ █████╗ ██████╗ ██████╗ ██╗   ██╗    ███╗   ██╗███████╗██╗    ██╗    ██╗   ██╗███████╗ █████╗ ██████╗ 
+          <div class="ascii-title-wrap">
+            <pre class="ascii-art" aria-label="HAPPY NEW YEAR">
+██╗  ██╗ █████╗ ██████╗ ██████╗ ██╗   ██╗    ███╗   ██╗███████╗██╗    ██╗    ██╗   ██╗███████╗ █████╗ ██████╗
 ██║  ██║██╔══██╗██╔══██╗██╔══██╗╚██╗ ██╔╝    ████╗  ██║██╔════╝██║    ██║    ╚██╗ ██╔╝██╔════╝██╔══██╗██╔══██╗
 ███████║███████║██████╔╝██████╔╝ ╚████╔╝     ██╔██╗ ██║█████╗  ██║ █╗ ██║     ╚████╔╝ █████╗  ███████║██████╔╝
 ██╔══██║██╔══██║██╔═══╝ ██╔═══╝   ╚██╔╝      ██║╚██╗██║██╔══╝  ██║███╗██║      ╚██╔╝  ██╔══╝  ██╔══██║██╔══██╗
 ██║  ██║██║  ██║██║     ██║        ██║       ██║ ╚████║███████╗╚███╔███╔╝       ██║   ███████╗██║  ██║██║  ██║
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝        ╚═╝       ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝        ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝        ╚═╝       ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝        ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
-                 ███╗   ███╗██╗   ██╗    ██╗    ██╗██╗███████╗███████╗██╗   ██╗
-                 ████╗ ████║╚██╗ ██╔╝    ██║    ██║██║██╔════╝██╔════╝╚██╗ ██╔╝
-                 ██╔████╔██║ ╚████╔╝     ██║ █╗ ██║██║█████╗  █████╗   ╚████╔╝ 
-                 ██║╚██╔╝██║  ╚██╔╝      ██║███╗██║██║██╔══╝  ██╔══╝    ╚██╔╝  
-                 ██║ ╚═╝ ██║   ██║       ╚███╔███╔╝██║██║     ███████╗   ██║   
-                 ╚═╝     ╚═╝   ╚═╝        ╚══╝╚══╝ ╚═╝╚═╝     ╚══════╝   ╚═╝   </pre>
-      </div>
+            <pre class="ascii-art line-sub" aria-label="MY WIFE">
+███╗   ███╗██╗   ██╗    ██╗    ██╗██╗███████╗███████╗
+████╗ ████║╚██╗ ██╔╝    ██║    ██║██║██╔════╝██╔════╝
+██╔████╔██║ ╚████╔╝     ██║ █╗ ██║██║█████╗  █████╗
+██║╚██╔╝██║  ╚██╔╝      ██║███╗██║██║██╔══╝  ██╔══╝
+██║ ╚═╝ ██║   ██║       ╚███╔███╔╝██║██║     ███████╗
+╚═╝     ╚═╝   ╚═╝        ╚══╝╚══╝ ╚═╝╚═╝     ╚══════╝</pre>
+          </div>
 
-      <div class="card-sub">
-        <div><span class="heart-beat">♥</span> Wishing you endless joy, laughter &amp; love in 2027 <span class="heart-beat">♥</span></div>
-        <div style="color:#ffb3cc; margin-top:4px;">Every year with you is my favorite chapter of forever.</div>
-        <div style="color:#ff99bb; margin-top:8px; letter-spacing:0.18em; font-size:0.86em;">
-          ══ ✦ ♥ · 2 0 2 7 · ♥ ✦ ══
+          <div class="divider"></div>
+
+          <p class="letter-message">
+            Happy New Year, love. Thank you for being my favorite person to come home to and for making this past year feel lighter just by being in it.<br /><br />
+            <span class="note-placeholder">[INSERT PERSONAL NOTE HERE — e.g., a favorite memory from 2026 or what you're excited to do together in 2027.]</span>
+          </p>
+
+          <div class="card-signoff">── ✦ ♥ · 2 0 2 7 · ♥ ✦ ──</div>
+        </article>
+
+        <!-- 5 Large, Cleanly Proportioned Photo Cards -->
+        <div class="photo-gallery" aria-label="Our Photos">
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="image1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('missing')" />
+              <div class="photo-fallback"><span>♥</span><span>image1.jpg</span></div>
+            </div>
+            <div class="photo-caption">01 · ♥</div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="image2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('missing')" />
+              <div class="photo-fallback"><span>♥</span><span>image2.jpg</span></div>
+            </div>
+            <div class="photo-caption">02 · ♥</div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="image3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('missing')" />
+              <div class="photo-fallback"><span>♥</span><span>image3.jpg</span></div>
+            </div>
+            <div class="photo-caption">03 · ♥</div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="image4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('missing')" />
+              <div class="photo-fallback"><span>♥</span><span>image4.jpg</span></div>
+            </div>
+            <div class="photo-caption">04 · ♥</div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="image5.jpg" alt="Memory 5" onerror="this.parentElement.classList.add('missing')" />
+              <div class="photo-fallback"><span>♥</span><span>image5.jpg</span></div>
+            </div>
+            <div class="photo-caption">05 · ♥</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Bottom Controls -->
+    <footer class="bottom-bar">
+      <div class="clock-widget" aria-label="Clock">
+        <div class="clock-face">
+          <div class="hand hour" id="hourHand"></div>
+          <div class="hand minute" id="minuteHand"></div>
+          <div class="hand second" id="secondHand"></div>
+          <div class="clock-dot"></div>
+        </div>
+        <div class="clock-year">2027</div>
+      </div>
+
+      <button class="replay-btn" id="replayBtn" type="button" style="visibility: hidden;">
+        ↺ Replay / Close
+      </button>
+    </footer>
+  </main>
 
   <script>
-    (function () {
-      const envelope = document.getElementById('red-envelope');
-      const openPillBtn = document.getElementById('open-pill-btn');
-      const replayBtn = document.getElementById('replay-btn');
-      const bannerBox = document.getElementById('banner-fit-box');
-      const bannerPre = document.getElementById('banner-ascii');
-      const orbitCards = Array.from(document.querySelectorAll('.orbit-card'));
-      const canvas = document.getElementById('fx-canvas');
-      const ctx = canvas.getContext('2d');
+    const appShell = document.getElementById("appShell");
+    const openBtn = document.getElementById("openBtn");
+    const tapPill = document.getElementById("tapPill");
+    const replayBtn = document.getElementById("replayBtn");
 
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      let isOpened = false;
-      let orbitAngle = 0;
-      let orbitExpand = 0;
-      let fireworkTimer = 0;
+    function openCard() {
+      appShell.classList.add("opened");
+      replayBtn.style.visibility = "visible";
+      launchBurst();
+    }
 
-      const palette = ['#ff2a55', '#ff6699', '#ffb3cc', '#ffe6ee', '#e61c45', '#ff4d88'];
-      const burstChars = ['*', '✦', '✧', '+', '·', '♥', '˚'];
-      const stars = [];
-      const particles = [];
-      const rockets = [];
+    function closeCard() {
+      appShell.classList.remove("opened");
+      replayBtn.style.visibility = "hidden";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      // Auto-scale ASCII banner to fit 100% inside card with zero right-side clipping
-      function fitBanner() {
-        try {
-          const availW = bannerBox.clientWidth;
-          if (!availW) return;
-          bannerPre.style.fontSize = '10px';
-          const naturalW = bannerPre.scrollWidth;
-          if (!naturalW) return;
-          const ideal = Math.min(11, Math.max(2.6, (availW / naturalW) * 10 * 0.96));
-          bannerPre.style.fontSize = ideal.toFixed(2) + 'px';
-        } catch (err) {
-          console.error('Banner fit error:', err);
-        }
-      }
+    openBtn.addEventListener("click", openCard);
+    tapPill.addEventListener("click", openCard);
+    replayBtn.addEventListener("click", closeCard);
 
-      // Initialize twinkling starfield
-      function initStars() {
-        stars.length = 0;
-        const count = width < 600 ? 34 : 58;
-        const chars = ['·', '✦', '✧', '♥'];
-        for (let i = 0; i < count; i++) {
-          stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: 8 + Math.random() * 6,
-            char: chars[Math.floor(Math.random() * chars.length)],
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.015 + Math.random() * 0.03
-          });
-        }
-      }
+    /* Live Clock */
+    const hourHand = document.getElementById("hourHand");
+    const minuteHand = document.getElementById("minuteHand");
+    const secondHand = document.getElementById("secondHand");
 
-      function resizeAll() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        initStars();
-        fitBanner();
-      }
+    function updateClock() {
+      const now = new Date();
+      const s = now.getSeconds();
+      const m = now.getMinutes();
+      const h = now.getHours() % 12;
+      secondHand.style.transform = `rotate(${s * 6}deg)`;
+      minuteHand.style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+      hourHand.style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
-      // Immediately position all 5 Polaroids on an ellipse (never stacked at 0,0)
-      function updateOrbit() {
-        orbitAngle += isOpened ? 0.006 : 0.01;
-        orbitExpand += ((isOpened ? 1 : 0) - orbitExpand) * 0.06;
+    /* Lightweight ASCII Fireworks Background */
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0, height = 0;
+    const particles = [];
+    const glyphs = ["*", "+", "✦", "♥", "·", "✧"];
+    const colors = ["#ff2a55", "#ff6699", "#ffb3cc", "#fff0f5", "#dc143c"];
 
-        const tightRx = Math.min(width * 0.42, 235);
-        const tightRy = Math.min(height * 0.145, 118);
-        const wideRx = Math.min(width * 0.46, 460);
-        const wideRy = Math.min(height * 0.34, 260);
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-        const rx = tightRx + (wideRx - tightRx) * orbitExpand;
-        const ry = tightRy + (wideRy - tightRy) * orbitExpand;
-        const count = orbitCards.length;
-
-        for (let i = 0; i < count; i++) {
-          const theta = orbitAngle + (i * Math.PI * 2) / count;
-          const x = Math.cos(theta) * rx;
-          const y = Math.sin(theta) * ry;
-          const depth = (Math.sin(theta) + 1) / 2; // 0 = back, 1 = front
-          const scale = (0.72 + depth * 0.32) * (1 - orbitExpand * 0.08);
-          const opacity = isOpened ? (0.45 + depth * 0.5) : (0.62 + depth * 0.38);
-
-          const card = orbitCards[i];
-          card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
-          card.style.opacity = opacity.toFixed(2);
-          card.style.zIndex = depth > 0.5 ? '18' : '4';
-        }
-      }
-
-      function spawnSealBurst(cx, cy) {
-        const count = width < 600 ? 28 : 42;
-        for (let i = 0; i < count; i++) {
-          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const spd = 2.2 + Math.random() * 5.2;
-          particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(a) * spd,
-            vy: Math.sin(a) * spd - 1.2,
-            gravity: 0.09,
-            drag: 0.96,
-            life: 1,
-            decay: 0.015 + Math.random() * 0.012,
-            char: i % 3 === 0 ? '♥' : burstChars[Math.floor(Math.random() * burstChars.length)],
-            color: palette[Math.floor(Math.random() * palette.length)],
-            size: 11 + Math.random() * 7
-          });
-        }
-      }
-
-      function launchRocket() {
-        rockets.push({
-          x: width * (0.14 + Math.random() * 0.72),
-          y: height + 10,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: -(7.2 + Math.random() * 3.2),
-          targetY: height * (0.12 + Math.random() * 0.36),
-          color: palette[Math.floor(Math.random() * palette.length)]
+    function spawnFirework(x, y) {
+      const count = 20;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.2 + Math.random() * 2.6;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          life: 45 + Math.random() * 25,
+          glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 10 + Math.random() * 8
         });
       }
+    }
 
-      function spawnFirework(tx, ty) {
-        const base = palette[Math.floor(Math.random() * palette.length)];
-        const alt = palette[Math.floor(Math.random() * palette.length)];
-        const count = width < 600 ? 24 : 36;
-        for (let i = 0; i < count; i++) {
-          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-          const spd = 1.6 + Math.random() * 4.2;
-          particles.push({
-            x: tx,
-            y: ty,
-            vx: Math.cos(a) * spd,
-            vy: Math.sin(a) * spd,
-            gravity: 0.04,
-            drag: 0.972,
-            life: 1,
-            decay: 0.012 + Math.random() * 0.012,
-            char: i % 4 === 0 ? '♥' : burstChars[Math.floor(Math.random() * burstChars.length)],
-            color: i % 2 === 0 ? base : alt,
-            size: 10 + Math.random() * 7
-          });
+    function launchBurst() {
+      spawnFirework(width * 0.25, height * 0.25);
+      spawnFirework(width * 0.75, height * 0.22);
+      setTimeout(() => spawnFirework(width * 0.5, height * 0.18), 260);
+    }
+
+    setInterval(() => {
+      if (appShell.classList.contains("opened")) {
+        spawnFirework(width * (0.15 + Math.random() * 0.7), height * (0.12 + Math.random() * 0.35));
+      }
+    }, 1800);
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.life -= 1;
+        p.alpha = Math.max(0, p.life / 70);
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
         }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.font = `${p.size}px "Courier New", monospace`;
+        ctx.fillText(p.glyph, p.x, p.y);
       }
-
-      function loop() {
-        try {
-          ctx.clearRect(0, 0, width, height);
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-
-          // Stars
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            s.phase += s.speed;
-            ctx.globalAlpha = 0.22 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
-            ctx.fillStyle = s.char === '♥' ? '#ff2a55' : '#ffb3cc';
-            ctx.font = `600 ${s.size}px monospace`;
-            ctx.fillText(s.char, s.x, s.y);
-          }
-
-          // Continuous fireworks when opened
-          if (isOpened) {
-            fireworkTimer++;
-            if (fireworkTimer > 38) {
-              launchRocket();
-              fireworkTimer = 0;
-            }
-          }
-
-          // Rockets
-          for (let i = rockets.length - 1; i >= 0; i--) {
-            const rk = rockets[i];
-            rk.x += rk.vx;
-            rk.y += rk.vy;
-            rk.vy *= 0.985;
-            ctx.globalAlpha = 0.92;
-            ctx.fillStyle = '#ffe6ee';
-            ctx.font = '700 12px monospace';
-            ctx.fillText('▲', rk.x, rk.y);
-            if (rk.y <= rk.targetY || rk.vy > -1.2) {
-              spawnFirework(rk.x, rk.y);
-              rockets.splice(i, 1);
-            }
-          }
-
-          // Particles
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const pt = particles[i];
-            pt.vx *= pt.drag;
-            pt.vy *= pt.drag;
-            pt.vy += pt.gravity;
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.life -= pt.decay;
-            if (pt.life <= 0) {
-              particles.splice(i, 1);
-              continue;
-            }
-            ctx.globalAlpha = Math.max(0, pt.life);
-            ctx.fillStyle = pt.color;
-            ctx.font = `700 ${pt.size}px monospace`;
-            ctx.fillText(pt.char, pt.x, pt.y);
-          }
-
-          ctx.globalAlpha = 1;
-          updateOrbit();
-        } catch (err) {
-          console.error('Animation loop error:', err);
-        }
-        requestAnimationFrame(loop);
-      }
-
-      function openEnvelope() {
-        if (isOpened) return;
-        isOpened = true;
-        document.body.classList.add('scene-opened');
-        envelope.classList.add('opened');
-        fitBanner();
-
-        const rect = envelope.getBoundingClientRect();
-        spawnSealBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.5);
-        launchRocket();
-        setTimeout(launchRocket, 200);
-        setTimeout(() => spawnFirework(width * 0.5, height * 0.25), 340);
-      }
-
-      function closeEnvelope() {
-        isOpened = false;
-        document.body.classList.remove('scene-opened');
-        envelope.classList.remove('opened');
-        fireworkTimer = 0;
-      }
-
-      envelope.addEventListener('click', openEnvelope);
-      openPillBtn.addEventListener('click', openEnvelope);
-      replayBtn.addEventListener('click', closeEnvelope);
-      envelope.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openEnvelope();
-        }
-      });
-      window.addEventListener('resize', resizeAll);
-
-      // Boot immediately on frame 1
-      resizeAll();
-      updateOrbit();
-      requestAnimationFrame(loop);
-    })();
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
   </script>
 </body>
 </html>
