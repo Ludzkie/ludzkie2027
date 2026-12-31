@@ -301,11 +301,11 @@
       grid-area: 1 / 1;
       position: relative;
       z-index: 14;
-      width: min(86vw, 440px);
+      width: min(88vw, 450px);
       background: linear-gradient(165deg, rgba(42, 8, 22, 0.94), rgba(14, 3, 9, 0.96));
       border: 1.5px solid var(--pink);
       border-radius: 18px;
-      padding: 18px 16px 20px;
+      padding: 18px 14px 20px;
       box-shadow:
         0 0 40px rgba(220, 20, 60, 0.5),
         inset 0 0 22px rgba(255, 102, 153, 0.15);
@@ -332,30 +332,36 @@
       text-align: center;
     }
 
+    /* Fixed 3-line original block-shadow ASCII font */
     .ascii-box {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       padding: 6px 0;
       overflow: hidden;
     }
 
     .ascii-line {
-      font-family: "Courier New", Courier, monospace;
+      font-family: "DejaVu Sans Mono", "Courier New", Consolas, monospace;
       font-weight: 700;
       white-space: pre;
-      line-height: 1.02;
-      text-align: center;
+      line-height: 1;
+      letter-spacing: 0;
+      text-align: left;
+      display: inline-block;
       color: var(--blush);
       text-shadow:
-        0 0 8px rgba(255, 42, 85, 0.9),
-        0 0 18px rgba(220, 20, 60, 0.6);
-      font-size: 8px;
+        0 0 7px rgba(255, 42, 85, 0.92),
+        0 0 16px rgba(220, 20, 60, 0.62);
+      font-size: 7px;
     }
 
-    .ascii-line.accent { color: var(--pink); }
+    .ascii-line.accent {
+      color: var(--pink);
+    }
 
     .divider {
       width: 82%;
@@ -530,23 +536,26 @@
         <div class="card-kicker">══ ✦ ♥ FOR MY ONE &amp; ONLY · 2027 ♥ ✦ ══</div>
 
         <div class="ascii-box" id="asciiBox">
-          <pre class="ascii-line">#  #  ###  ####  ####  #   #
-#  # #   # #   # #   #  # #
-#### ##### ####  ####    #
-#  # #   # #     #       #
-#  # #   # #     #       #</pre>
+          <pre class="ascii-line" aria-label="HAPPY">██╗  ██╗ █████╗ ██████╗ ██████╗ ██╗   ██╗
+██║  ██║██╔══██╗██╔══██╗██╔══██╗╚██╗ ██╔╝
+███████║███████║██████╔╝██████╔╝ ╚████╔╝ 
+██╔══██║██╔══██║██╔═══╝ ██╔═══╝   ╚██╔╝  
+██║  ██║██║  ██║██║     ██║        ██║   
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝        ╚═╝   </pre>
 
-          <pre class="ascii-line">#   # #### #   #   #   # ####  ###  ####
-##  # #    #   #    # #  #    #   # #   #
-# # # ###  # # #     #   ###  ##### ####
-#  ## #    ## ##     #   #    #   # #  #
-#   # #### #   #     #   #### #   # #   #</pre>
+          <pre class="ascii-line" aria-label="NEW YEAR">███╗   ██╗███████╗██╗    ██╗   ██╗   ██╗███████╗ █████╗ ██████╗ 
+████╗  ██║██╔════╝██║    ██║   ╚██╗ ██╔╝██╔════╝██╔══██╗██╔══██╗
+██╔██╗ ██║█████╗  ██║ █╗ ██║    ╚████╔╝ █████╗  ███████║██████╔╝
+██║╚██╗██║██╔══╝  ██║███╗██║     ╚██╔╝  ██╔══╝  ██╔══██║██╔══██╗
+██║ ╚████║███████╗╚███╔███╔╝      ██║   ███████╗██║  ██║██║  ██║
+╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝       ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
-          <pre class="ascii-line accent">#   # #   #   #   # # #### ####
-## ##  # #    #   # # #    #
-# # #   #     # # # # ###  ###
-#   #   #     ## ## # #    #
-#   #   #     #   # # #    ####</pre>
+          <pre class="ascii-line accent" aria-label="MY WIFE">███╗   ███╗██╗   ██╗   ██╗    ██╗██╗███████╗███████╗
+████╗ ████║╚██╗ ██╔╝   ██║    ██║██║██╔════╝██╔════╝
+██╔████╔██║ ╚████╔╝    ██║ █╗ ██║██║█████╗  █████╗  
+██║╚██╔╝██║  ╚██╔╝     ██║███╗██║██║██╔══╝  ██╔══╝  
+██║ ╚═╝ ██║   ██║      ╚███╔███╔╝██║██║     ███████╗
+╚═╝     ╚═╝   ╚═╝       ╚══╝╚══╝ ╚═╝╚═╝     ╚══════╝</pre>
         </div>
 
         <div class="divider"></div>
@@ -586,21 +595,26 @@
 
     let isOpened = false;
 
+    /* Exact pixel measurement fit so none of the 3 block-shadow lines ever clip or wrap */
     function fitAscii() {
-      const boxWidth = asciiBox.clientWidth - 12;
+      const boxWidth = asciiBox.clientWidth - 10;
       if (boxWidth <= 0) return;
+
       asciiLines.forEach((pre) => {
-        const lines = pre.textContent.split("\n");
-        const maxChars = Math.max(...lines.map((l) => l.length));
-        const px = Math.min(11, Math.max(4.8, boxWidth / (maxChars * 0.62)));
-        pre.style.fontSize = px.toFixed(2) + "px";
+        pre.style.fontSize = "10px";
+        const naturalWidth = pre.scrollWidth;
+        if (naturalWidth > 0) {
+          const fitted = Math.min(10.5, Math.max(3.8, (10 * boxWidth) / naturalWidth));
+          pre.style.fontSize = fitted.toFixed(2) + "px";
+        }
       });
     }
 
     function openCard() {
       isOpened = true;
       appShell.classList.add("opened");
-      setTimeout(fitAscii, 60);
+      setTimeout(fitAscii, 40);
+      setTimeout(fitAscii, 220);
       launchVolley();
     }
 
@@ -664,9 +678,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    /* ============================================================
-       3D ELASTIC BACKGROUND PARTICLE FIELD + FIREWORK SHOCKWAVES
-       ============================================================ */
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     let cw = 0, ch = 0;
@@ -677,8 +688,8 @@
     const particles3D = [];
     const PARTICLE_COUNT = 135;
     const FOV = 520;
-    const SPRING_K = 0.032;     // Elastic snap-back strength
-    const DAMPING = 0.87;       // Velocity decay so they settle smoothly
+    const SPRING_K = 0.032;
+    const DAMPING = 0.87;
     let worldRot = 0;
 
     function init3DField() {
@@ -690,9 +701,9 @@
         const by = (Math.random() - 0.5) * spreadY;
         const bz = (Math.random() - 0.5) * 620;
         particles3D.push({
-          bx, by, bz,         // Home 3D coordinates
-          x: bx, y: by, z: bz, // Current 3D coordinates
-          vx: 0, vy: 0, vz: 0, // 3D velocity
+          bx, by, bz,
+          x: bx, y: by, z: bz,
+          vx: 0, vy: 0, vz: 0,
           size: 1.4 + Math.random() * 2.4,
           color: palette[Math.floor(Math.random() * palette.length)],
           phase: Math.random() * Math.PI * 2
@@ -708,7 +719,6 @@
     resizeFx();
     window.addEventListener("resize", resizeFx);
 
-    // Apply a 3D radial shockwave impulse whenever a firework bursts
     function applyBlastShockwave(screenX, screenY) {
       const blastX = screenX - cw / 2;
       const blastY = screenY - ch / 2;
@@ -721,8 +731,7 @@
         const dx = p.x - blastX;
         const dy = p.y - blastY;
         const dz = p.z - blastZ;
-        const distSq = dx * dx + dy * dy + dz * dz;
-        const dist = Math.sqrt(distSq) || 1;
+        const dist = Math.hypot(dx, dy, dz) || 1;
 
         if (dist < radius) {
           const falloff = 1 - dist / radius;
@@ -738,9 +747,7 @@
     const rockets = [];
 
     function explode(x, y) {
-      // Trigger the 3D background scatter shockwave
       applyBlastShockwave(x, y);
-
       const count = 28;
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -786,16 +793,12 @@
       const cosR = Math.cos(worldRot);
       const sinR = Math.sin(worldRot);
 
-      // Update & draw 3D elastic particle cloud
       for (let i = 0; i < particles3D.length; i++) {
         const p = particles3D[i];
-
-        // Gently rotate home position around Y axis for live 3D depth
         const targetX = p.bx * cosR - p.bz * sinR;
         const targetZ = p.bx * sinR + p.bz * cosR;
         const targetY = p.by + Math.sin(worldRot * 2.5 + p.phase) * 14;
 
-        // Spring-damper physics pulls scattered particles back elastically
         p.vx += (targetX - p.x) * SPRING_K;
         p.vy += (targetY - p.y) * SPRING_K;
         p.vz += (targetZ - p.z) * SPRING_K;
@@ -825,7 +828,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // Update & draw firework rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.y += r.vy;
@@ -838,7 +840,6 @@
         }
       }
 
-      // Update & draw ASCII burst sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
         p.x += p.vx;
