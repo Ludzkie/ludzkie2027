@@ -125,7 +125,6 @@
     @keyframes tiltLeft { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
     @keyframes tiltRight { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-6deg); } }
 
-    /* Center Stage — strictly centered with absolute positioning for both states */
     .stage {
       position: relative;
       flex: 1;
@@ -198,7 +197,6 @@
       color: var(--pink);
     }
 
-    /* Dead-center Envelope */
     .envelope-wrap {
       grid-area: 1 / 1;
       position: relative;
@@ -299,13 +297,12 @@
       box-shadow: 0 0 18px rgba(220, 20, 60, 0.4);
     }
 
-    /* Dead-center Letter Card (overlaps grid cell 1/1 so it never pushes the envelope!) */
     .letter-card {
       grid-area: 1 / 1;
       position: relative;
       z-index: 14;
       width: min(86vw, 440px);
-      background: linear-gradient(165deg, rgba(42, 8, 22, 0.95), rgba(14, 3, 9, 0.97));
+      background: linear-gradient(165deg, rgba(42, 8, 22, 0.94), rgba(14, 3, 9, 0.96));
       border: 1.5px solid var(--pink);
       border-radius: 18px;
       padding: 18px 16px 20px;
@@ -372,11 +369,6 @@
       line-height: 1.6;
       color: var(--white);
       padding: 0 4px;
-    }
-
-    .note-placeholder {
-      color: var(--blush);
-      font-style: italic;
     }
 
     .card-signoff {
@@ -560,8 +552,7 @@
         <div class="divider"></div>
 
         <p class="letter-message">
-          Happy New Year, love. Thank you for being my favorite person and making this past year feel lighter just by being in it.<br /><br />
-          <span class="note-placeholder">[INSERT PERSONAL NOTE HERE]</span>
+          Happy New Year, love. Thank you for being my favorite person and making this past year feel lighter just by being in it.
         </p>
 
         <div class="card-signoff">── ✦ ♥ · 2 0 2 7 · ♥ ✦ ──</div>
@@ -673,26 +664,87 @@
     updateClock();
     setInterval(updateClock, 1000);
 
+    /* ============================================================
+       3D ELASTIC BACKGROUND PARTICLE FIELD + FIREWORK SHOCKWAVES
+       ============================================================ */
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     let cw = 0, ch = 0;
-    const sparks = [];
-    const rockets = [];
-    const glyphs = ["*", "+", "✦", "♥", "✧", "·"];
+
     const palette = ["#ff2a55", "#ff6699", "#ffb3cc", "#fff0f5", "#dc143c"];
+    const glyphs = ["*", "+", "✦", "♥", "✧", "·"];
+
+    const particles3D = [];
+    const PARTICLE_COUNT = 135;
+    const FOV = 520;
+    const SPRING_K = 0.032;     // Elastic snap-back strength
+    const DAMPING = 0.87;       // Velocity decay so they settle smoothly
+    let worldRot = 0;
+
+    function init3DField() {
+      particles3D.length = 0;
+      const spreadX = Math.max(cw, 420) * 1.15;
+      const spreadY = Math.max(ch, 500) * 1.05;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const bx = (Math.random() - 0.5) * spreadX;
+        const by = (Math.random() - 0.5) * spreadY;
+        const bz = (Math.random() - 0.5) * 620;
+        particles3D.push({
+          bx, by, bz,         // Home 3D coordinates
+          x: bx, y: by, z: bz, // Current 3D coordinates
+          vx: 0, vy: 0, vz: 0, // 3D velocity
+          size: 1.4 + Math.random() * 2.4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
 
     function resizeFx() {
       cw = canvas.width = window.innerWidth;
       ch = canvas.height = window.innerHeight;
+      init3DField();
     }
     resizeFx();
     window.addEventListener("resize", resizeFx);
 
+    // Apply a 3D radial shockwave impulse whenever a firework bursts
+    function applyBlastShockwave(screenX, screenY) {
+      const blastX = screenX - cw / 2;
+      const blastY = screenY - ch / 2;
+      const blastZ = (Math.random() - 0.5) * 180;
+      const radius = Math.min(cw, ch) * 0.58;
+      const maxForce = 28;
+
+      for (let i = 0; i < particles3D.length; i++) {
+        const p = particles3D[i];
+        const dx = p.x - blastX;
+        const dy = p.y - blastY;
+        const dz = p.z - blastZ;
+        const distSq = dx * dx + dy * dy + dz * dz;
+        const dist = Math.sqrt(distSq) || 1;
+
+        if (dist < radius) {
+          const falloff = 1 - dist / radius;
+          const force = maxForce * falloff * falloff + (Math.random() * 4);
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
+          p.vz += (dz / dist) * force;
+        }
+      }
+    }
+
+    const sparks = [];
+    const rockets = [];
+
     function explode(x, y) {
-      const count = 26;
+      // Trigger the 3D background scatter shockwave
+      applyBlastShockwave(x, y);
+
+      const count = 28;
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.4 + Math.random() * 3.1;
+        const speed = 1.4 + Math.random() * 3.3;
         sparks.push({
           x, y,
           vx: Math.cos(a) * speed,
@@ -710,7 +762,7 @@
       rockets.push({
         x: tx ?? cw * (0.15 + Math.random() * 0.7),
         y: ch + 10,
-        targetY: ch * (0.14 + Math.random() * 0.30),
+        targetY: ch * (0.14 + Math.random() * 0.32),
         vy: -(7 + Math.random() * 3),
         color: palette[Math.floor(Math.random() * palette.length)]
       });
@@ -729,7 +781,51 @@
 
     function renderFx() {
       ctx.clearRect(0, 0, cw, ch);
+      worldRot += 0.0028;
 
+      const cosR = Math.cos(worldRot);
+      const sinR = Math.sin(worldRot);
+
+      // Update & draw 3D elastic particle cloud
+      for (let i = 0; i < particles3D.length; i++) {
+        const p = particles3D[i];
+
+        // Gently rotate home position around Y axis for live 3D depth
+        const targetX = p.bx * cosR - p.bz * sinR;
+        const targetZ = p.bx * sinR + p.bz * cosR;
+        const targetY = p.by + Math.sin(worldRot * 2.5 + p.phase) * 14;
+
+        // Spring-damper physics pulls scattered particles back elastically
+        p.vx += (targetX - p.x) * SPRING_K;
+        p.vy += (targetY - p.y) * SPRING_K;
+        p.vz += (targetZ - p.z) * SPRING_K;
+
+        p.vx *= DAMPING;
+        p.vy *= DAMPING;
+        p.vz *= DAMPING;
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.z += p.vz;
+
+        const scale = FOV / (FOV + p.z + 360);
+        if (scale <= 0.05) continue;
+
+        const sx = cw / 2 + p.x * scale;
+        const sy = ch / 2 + p.y * scale;
+        const r = Math.max(0.7, p.size * scale);
+        const speed = Math.hypot(p.vx, p.vy, p.vz);
+        const alpha = Math.min(0.92, (0.28 + scale * 0.45) + speed * 0.02);
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Update & draw firework rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.y += r.vy;
@@ -742,6 +838,7 @@
         }
       }
 
+      // Update & draw ASCII burst sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
         p.x += p.vx;
@@ -758,6 +855,7 @@
         ctx.fillText(p.glyph, p.x, p.y);
       }
       ctx.globalAlpha = 1;
+
       requestAnimationFrame(renderFx);
     }
     renderFx();
