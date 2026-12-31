@@ -7,13 +7,12 @@
   <style>
     :root {
       --bg: #070408;
-      --bg-glow: #280716;
       --scarlet: #dc143c;
       --ruby: #ff2a55;
       --pink: #ff6699;
       --blush: #ffb3cc;
       --white: #fff0f5;
-      --border: rgba(255, 102, 153, 0.48);
+      --border: rgba(255, 102, 153, 0.52);
     }
 
     * {
@@ -25,17 +24,34 @@
 
     html, body {
       width: 100%;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(220, 20, 60, 0.24), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(255, 102, 153, 0.16), transparent 45%),
-        linear-gradient(160deg, #070408 0%, #14050c 50%, #070408 100%);
+      height: 100%;
+      overflow: hidden;
+      background: #070408;
       color: var(--white);
       font-family: "Courier New", Courier, monospace;
-      overflow-x: hidden;
+      touch-action: manipulation;
     }
 
-    /* Background Canvas for ASCII Fireworks & Sparkles */
+    /* Ambient Diagonal Shimmer Beams */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(220, 20, 60, 0.30), transparent 46%),
+        radial-gradient(circle at 82% 80%, rgba(255, 102, 153, 0.20), transparent 46%),
+        linear-gradient(125deg, transparent 22%, rgba(255, 42, 85, 0.08) 40%, transparent 56%),
+        linear-gradient(160deg, #070408 0%, #16050e 50%, #070408 100%);
+      animation: bgPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      from { opacity: 0.85; }
+      to { opacity: 1; }
+    }
+
+    /* ASCII Fireworks & Bubbles Canvas */
     #fxCanvas {
       position: fixed;
       inset: 0;
@@ -45,398 +61,379 @@
       z-index: 1;
     }
 
-    /* Main Scroll-Safe Shell */
+    /* Main App Container */
     .app-shell {
       position: relative;
       z-index: 2;
-      min-height: 100dvh;
       width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px 12px 22px;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      padding: 12px 12px 16px;
+      overflow: hidden;
     }
 
-    /* Top Border & Header */
+    /* Top Lace Header */
     .top-bar {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
       text-align: center;
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
     }
 
     .lace-line {
-      width: 100%;
+      font-size: clamp(9px, 2.5vw, 12px);
+      letter-spacing: 0.14em;
       color: var(--pink);
-      font-size: clamp(10px, 2.7vw, 13px);
-      letter-spacing: 0.16em;
+      opacity: 0.85;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: clip;
-      opacity: 0.85;
     }
 
     .header-title {
+      margin-top: 4px;
       font-size: clamp(12px, 3.6vw, 17px);
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       color: var(--blush);
-      text-shadow: 0 0 10px rgba(255, 42, 85, 0.7);
+      text-shadow: 0 0 12px rgba(255, 42, 85, 0.85);
     }
 
-    /* Center Stage */
-    .stage {
-      width: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      position: relative;
-    }
-
-    /* CLOSED STATE: Envelope */
-    .envelope-view {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .app-shell.opened .envelope-view {
-      display: none;
-    }
-
-    .envelope-btn {
-      position: relative;
-      width: min(92vw, 390px);
-      aspect-ratio: 16 / 10.5;
-      background: linear-gradient(155deg, #b80f30 0%, #8f0a25 55%, #5c0517 100%);
-      border: 2px solid var(--pink);
-      border-radius: 14px;
-      box-shadow:
-        0 0 28px rgba(220, 20, 60, 0.45),
-        inset 0 0 18px rgba(255, 179, 204, 0.18);
-      cursor: pointer;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .envelope-btn:hover,
-    .envelope-btn:active {
-      transform: translateY(-2px) scale(1.015);
-      box-shadow:
-        0 0 38px rgba(255, 42, 85, 0.65),
-        inset 0 0 24px rgba(255, 179, 204, 0.26);
-    }
-
-    /* Clean CSS Flap Lines */
-    .envelope-flap {
-      position: absolute;
-      top: 0;
+    /* Clinking ASCII Champagne Flutes */
+    .flutes-row {
+      position: fixed;
+      top: 46px;
       left: 0;
       width: 100%;
-      height: 52%;
-      background: linear-gradient(180deg, rgba(255, 42, 85, 0.42), rgba(143, 10, 37, 0.92));
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1.5px solid rgba(255, 179, 204, 0.45);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 14px;
       pointer-events: none;
+      z-index: 3;
     }
 
-    .wax-seal {
-      position: relative;
-      z-index: 2;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff85ad, #dc143c 65%, #7d0820 100%);
-      border: 2px solid var(--blush);
-      box-shadow: 0 0 20px rgba(255, 102, 153, 0.85);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      color: var(--white);
-      margin-top: 8px;
-      animation: pulseSeal 2.1s infinite ease-in-out;
-    }
-
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    .envelope-label {
-      position: relative;
-      z-index: 2;
-      margin-top: 14px;
-      font-size: clamp(11px, 3vw, 13px);
-      letter-spacing: 0.2em;
+    .flute {
+      white-space: pre;
+      font-size: clamp(7px, 2vw, 10px);
+      line-height: 1.05;
       color: var(--blush);
-      background: rgba(7, 4, 8, 0.45);
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 179, 204, 0.35);
+      text-shadow: 0 0 8px rgba(255, 102, 153, 0.75);
+      opacity: 0.88;
     }
 
-    .tap-pill {
-      padding: 12px 26px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: rgba(25, 7, 15, 0.78);
-      color: var(--white);
-      font-size: clamp(12px, 3.2vw, 14px);
-      letter-spacing: 0.18em;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(220, 20, 60, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
+    .flute.left {
+      transform-origin: bottom center;
+      animation: tiltLeft 3.4s ease-in-out infinite;
     }
 
-    .tap-pill:hover,
-    .tap-pill:active {
-      background: rgba(220, 20, 60, 0.32);
-      transform: scale(1.03);
+    .flute.right {
+      transform-origin: bottom center;
+      animation: tiltRight 3.4s ease-in-out infinite;
     }
 
-    /* OPENED STATE: Letter Card + Clean Photo Grid */
-    .opened-view {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      animation: fadeUp 0.5s ease forwards;
+    @keyframes tiltLeft {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(6deg); }
     }
 
-    .app-shell.opened .opened-view {
-      display: flex;
+    @keyframes tiltRight {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(-6deg); }
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Main Letter Card */
-    .letter-card {
-      width: 100%;
-      max-width: 680px;
-      background: linear-gradient(165deg, rgba(40, 8, 22, 0.96), rgba(16, 4, 10, 0.97));
-      border: 1.5px solid var(--pink);
-      border-radius: 18px;
-      padding: 20px 14px 22px;
-      box-shadow:
-        0 0 32px rgba(220, 20, 60, 0.38),
-        inset 0 0 22px rgba(255, 102, 153, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+    /* Center Stage (Envelope + Card + Orbiting Photos) */
+    .stage {
       position: relative;
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    .card-kicker {
-      font-size: clamp(10px, 2.7vw, 12px);
-      letter-spacing: 0.22em;
-      color: var(--blush);
-      text-align: center;
-    }
-
-    /* Sharp Responsive ASCII Title */
-    .ascii-title-wrap {
+      flex: 1;
       width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 4px;
-      overflow: hidden;
+      z-index: 5;
     }
 
-    .ascii-art {
-      font-family: "Courier New", Courier, monospace;
-      font-weight: 700;
-      white-space: pre;
-      line-height: 1.05;
-      letter-spacing: 0;
-      text-align: center;
-      color: var(--blush);
-      text-shadow:
-        0 0 8px rgba(255, 42, 85, 0.85),
-        0 0 18px rgba(220, 20, 60, 0.55);
-      max-width: 100%;
-      /* Automatically scales cleanly on mobile */
-      font-size: clamp(4.2px, 1.38vw, 8.8px);
+    /* Orbit Layer */
+    .orbit-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
     }
 
-    .ascii-art.line-sub {
-      color: var(--pink);
-      font-size: clamp(6px, 2.15vw, 11.5px);
-    }
-
-    .divider {
-      width: 82%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--pink), transparent);
-      opacity: 0.7;
-    }
-
-    .letter-message {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-      font-size: clamp(12.5px, 3.3vw, 15px);
-      line-height: 1.65;
-      color: var(--white);
-      padding: 0 6px;
-    }
-
-    .letter-message .note-placeholder {
-      display: inline-block;
-      color: var(--blush);
-      font-style: italic;
-      opacity: 0.92;
-    }
-
-    .card-signoff {
-      font-size: clamp(11px, 2.8vw, 13px);
-      letter-spacing: 0.2em;
-      color: var(--pink);
-    }
-
-    /* Enlarged, Cleanly Aligned Photo Cards */
-    .photo-gallery {
-      width: 100%;
-      max-width: 720px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      justify-items: center;
-      position: relative;
-      z-index: 4;
-    }
-
-    @media (min-width: 640px) {
-      .photo-gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .photo-card {
-      width: 100%;
-      max-width: 180px;
-      min-width: 140px;
-      background: rgba(24, 6, 14, 0.94);
+    .orbit-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(76px, 21vw, 118px);
+      background: rgba(20, 5, 12, 0.94);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 8px 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(220, 20, 60, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 10px;
+      padding: 5px 5px 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 42, 85, 0.35);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      pointer-events: auto;
     }
 
-    /* Make the 5th card centered neatly on 2-column mobile grid */
-    @media (max-width: 639px) {
-      .photo-card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        max-width: 180px;
-      }
-    }
-
-    .photo-frame {
+    .orbit-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 9px;
+      border-radius: 6px;
       overflow: hidden;
       background: linear-gradient(145deg, #2b0917, #12040a);
-      border: 1px solid rgba(255, 179, 204, 0.28);
+      border: 1px solid rgba(255, 179, 204, 0.3);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: var(--blush);
-      font-size: 12px;
-      position: relative;
     }
 
-    .photo-frame img {
+    .orbit-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .photo-fallback {
+    .orbit-fallback {
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px;
+      gap: 4px;
+      font-size: clamp(8px, 2.2vw, 10px);
       color: var(--blush);
-      font-size: 12px;
-    }
-
-    .photo-frame.missing img {
-      display: none;
-    }
-
-    .photo-frame.missing .photo-fallback {
-      display: flex;
-    }
-
-    .photo-caption {
       text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.14em;
+      padding: 4px;
+    }
+
+    .orbit-frame.missing img { display: none; }
+    .orbit-frame.missing .orbit-fallback { display: flex; }
+
+    .orbit-cap {
+      margin-top: 4px;
+      text-align: center;
+      font-size: clamp(8px, 2vw, 9.5px);
+      letter-spacing: 0.12em;
       color: var(--pink);
     }
 
-    /* Bottom Footer: Clock + Replay Button (No Collision) */
+    /* Closed Envelope */
+    .envelope-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .app-shell.opened .envelope-wrap {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85);
+      position: absolute;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: min(76vw, 310px);
+      aspect-ratio: 16 / 10.5;
+      border-radius: 14px;
+      border: 2px solid var(--pink);
+      background: linear-gradient(155deg, #c21134 0%, #8f0a25 58%, #560516 100%);
+      box-shadow:
+        0 0 34px rgba(220, 20, 60, 0.55),
+        inset 0 0 20px rgba(255, 179, 204, 0.22);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+      animation: floatEnv 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54%;
+      background: linear-gradient(180deg, rgba(255, 60, 100, 0.55), rgba(130, 8, 32, 0.94));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1.5px solid rgba(255, 179, 204, 0.5);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff99bb, #dc143c 65%, #7d0820 100%);
+      border: 2px solid var(--blush);
+      box-shadow: 0 0 24px rgba(255, 102, 153, 0.95);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: var(--white);
+      margin-top: 10px;
+      animation: pulseSeal 1.9s infinite ease-in-out;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .envelope-tag {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--blush);
+      background: rgba(7, 4, 8, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 179, 204, 0.35);
+    }
+
+    .tap-pill {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: rgba(25, 7, 15, 0.85);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(220, 20, 60, 0.4);
+    }
+
+    /* Opened Letter Card */
+    .letter-card {
+      position: relative;
+      z-index: 12;
+      width: min(88vw, 430px);
+      background: linear-gradient(165deg, rgba(42, 8, 22, 0.94), rgba(14, 3, 9, 0.96));
+      border: 1.5px solid var(--pink);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      box-shadow:
+        0 0 38px rgba(220, 20, 60, 0.5),
+        inset 0 0 22px rgba(255, 102, 153, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: scale(0.75) translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.08);
+    }
+
+    .app-shell.opened .letter-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .card-kicker {
+      font-size: clamp(9px, 2.4vw, 11px);
+      letter-spacing: 0.2em;
+      color: var(--blush);
+      text-align: center;
+    }
+
+    /* Sharp, 3-Line Pure ASCII Title (Auto-scaled by JS) */
+    .ascii-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+
+    .ascii-line {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      white-space: pre;
+      line-height: 1;
+      text-align: center;
+      color: var(--blush);
+      text-shadow:
+        0 0 8px rgba(255, 42, 85, 0.9),
+        0 0 18px rgba(220, 20, 60, 0.6);
+      font-size: 8px;
+    }
+
+    .ascii-line.accent {
+      color: var(--pink);
+    }
+
+    .divider {
+      width: 82%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    }
+
+    .letter-message {
+      text-align: center;
+      font-size: clamp(11.5px, 3vw, 13.5px);
+      line-height: 1.58;
+      color: var(--white);
+      padding: 0 4px;
+    }
+
+    .note-placeholder {
+      color: var(--blush);
+      font-style: italic;
+    }
+
+    .card-signoff {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      color: var(--pink);
+    }
+
+    /* Bottom Bar */
     .bottom-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 4px;
       position: relative;
-      z-index: 6;
+      z-index: 20;
+      flex-shrink: 0;
     }
 
     .clock-widget {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 3px;
     }
 
     .clock-face {
-      width: 66px;
-      height: 66px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       border: 1.5px solid var(--pink);
-      background: radial-gradient(circle, rgba(220, 20, 60, 0.2), rgba(7, 4, 8, 0.92));
-      box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
+      background: radial-gradient(circle, rgba(220, 20, 60, 0.24), rgba(7, 4, 8, 0.94));
+      box-shadow: 0 0 14px rgba(255, 42, 85, 0.45);
       position: relative;
     }
 
@@ -448,26 +445,9 @@
       border-radius: 4px;
     }
 
-    .hand.hour {
-      width: 2.5px;
-      height: 17px;
-      background: var(--blush);
-      margin-left: -1.25px;
-    }
-
-    .hand.minute {
-      width: 2px;
-      height: 23px;
-      background: var(--white);
-      margin-left: -1px;
-    }
-
-    .hand.second {
-      width: 1.5px;
-      height: 26px;
-      background: var(--ruby);
-      margin-left: -0.75px;
-    }
+    .hand.hour { width: 2.5px; height: 15px; background: var(--blush); margin-left: -1.25px; }
+    .hand.minute { width: 2px; height: 20px; background: var(--white); margin-left: -1px; }
+    .hand.second { width: 1.5px; height: 23px; background: var(--ruby); margin-left: -0.75px; }
 
     .clock-dot {
       position: absolute;
@@ -481,135 +461,143 @@
     }
 
     .clock-year {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.2em;
       color: var(--blush);
     }
 
     .replay-btn {
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       border: 1.5px solid var(--pink);
-      background: rgba(25, 7, 15, 0.88);
+      background: rgba(25, 7, 15, 0.9);
       color: var(--white);
       font-family: inherit;
-      font-size: clamp(11.5px, 3vw, 13.5px);
+      font-size: 12px;
       letter-spacing: 0.12em;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(220, 20, 60, 0.32);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 0 18px rgba(220, 20, 60, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    .replay-btn:hover,
-    .replay-btn:active {
-      background: rgba(220, 20, 60, 0.35);
-      transform: scale(1.03);
+    .app-shell.opened .replay-btn {
+      opacity: 1;
+      pointer-events: auto;
     }
   </style>
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
+  <div class="flutes-row" aria-hidden="true">
+    <pre class="flute left">  o * .
+ * \ / o
+    Y
+    |
+   _|_</pre>
+    <pre class="flute right"> . * o
+ o \ / *
+    Y
+    |
+   _|_</pre>
+  </div>
+
   <main class="app-shell" id="appShell">
-    <!-- Header -->
     <header class="top-bar">
       <div class="lace-line">◆ ♥ ◆ · · ✦ · · ♥ · · ✦ · · ♥ · · ✦ · · ◆ ♥ ◆</div>
       <div class="header-title">✦ ♥ HAPPY NEW YEAR 2027 ♥ ✦</div>
     </header>
 
-    <!-- Main Stage -->
-    <section class="stage">
-      <!-- CLOSED: Red Envelope -->
-      <div class="envelope-view">
-        <button class="envelope-btn" id="openBtn" type="button" aria-label="Open your New Year card">
+    <section class="stage" id="stage">
+      <!-- 5 Orbiting Polaroids -->
+      <div class="orbit-layer" id="orbitLayer">
+        <div class="orbit-card">
+          <div class="orbit-frame">
+            <img src="image1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('missing')" />
+            <div class="orbit-fallback"><span>♥</span><span>image1.jpg</span></div>
+          </div>
+          <div class="orbit-cap">01 · ♥</div>
+        </div>
+        <div class="orbit-card">
+          <div class="orbit-frame">
+            <img src="image2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('missing')" />
+            <div class="orbit-fallback"><span>♥</span><span>image2.jpg</span></div>
+          </div>
+          <div class="orbit-cap">02 · ♥</div>
+        </div>
+        <div class="orbit-card">
+          <div class="orbit-frame">
+            <img src="image3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('missing')" />
+            <div class="orbit-fallback"><span>♥</span><span>image3.jpg</span></div>
+          </div>
+          <div class="orbit-cap">03 · ♥</div>
+        </div>
+        <div class="orbit-card">
+          <div class="orbit-frame">
+            <img src="image4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('missing')" />
+            <div class="orbit-fallback"><span>♥</span><span>image4.jpg</span></div>
+          </div>
+          <div class="orbit-cap">04 · ♥</div>
+        </div>
+        <div class="orbit-card">
+          <div class="orbit-frame">
+            <img src="image5.jpg" alt="Memory 5" onerror="this.parentElement.classList.add('missing')" />
+            <div class="orbit-fallback"><span>♥</span><span>image5.jpg</span></div>
+          </div>
+          <div class="orbit-cap">05 · ♥</div>
+        </div>
+      </div>
+
+      <!-- Closed Red Envelope -->
+      <div class="envelope-wrap">
+        <button class="envelope-btn" id="openBtn" type="button" aria-label="Open card">
           <div class="envelope-flap"></div>
           <div class="wax-seal">♥</div>
-          <div class="envelope-label">FOR MY WIFE · 2027</div>
+          <div class="envelope-tag">FOR MY WIFE · 2027</div>
         </button>
         <button class="tap-pill" id="tapPill" type="button">♥ TAP / CLICK TO OPEN ♥</button>
       </div>
 
-      <!-- OPENED: Letter + Photo Cards -->
-      <div class="opened-view" id="openedView">
-        <article class="letter-card">
-          <div class="card-kicker">══ ✦ ♥ FOR MY ONE &amp; ONLY · 2027 ♥ ✦ ══</div>
+      <!-- Revealed Letter Card -->
+      <article class="letter-card" id="letterCard">
+        <div class="card-kicker">══ ✦ ♥ FOR MY ONE &amp; ONLY · 2027 ♥ ✦ ══</div>
 
-          <div class="ascii-title-wrap">
-            <pre class="ascii-art" aria-label="HAPPY NEW YEAR">
-██╗  ██╗ █████╗ ██████╗ ██████╗ ██╗   ██╗    ███╗   ██╗███████╗██╗    ██╗    ██╗   ██╗███████╗ █████╗ ██████╗
-██║  ██║██╔══██╗██╔══██╗██╔══██╗╚██╗ ██╔╝    ████╗  ██║██╔════╝██║    ██║    ╚██╗ ██╔╝██╔════╝██╔══██╗██╔══██╗
-███████║███████║██████╔╝██████╔╝ ╚████╔╝     ██╔██╗ ██║█████╗  ██║ █╗ ██║     ╚████╔╝ █████╗  ███████║██████╔╝
-██╔══██║██╔══██║██╔═══╝ ██╔═══╝   ╚██╔╝      ██║╚██╗██║██╔══╝  ██║███╗██║      ╚██╔╝  ██╔══╝  ██╔══██║██╔══██╗
-██║  ██║██║  ██║██║     ██║        ██║       ██║ ╚████║███████╗╚███╔███╔╝       ██║   ███████╗██║  ██║██║  ██║
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝        ╚═╝       ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝        ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
+        <div class="ascii-box" id="asciiBox">
+          <pre class="ascii-line">#  #  ###  ####  ####  #   #
+#  # #   # #   # #   #  # #
+#### ##### ####  ####    #
+#  # #   # #     #       #
+#  # #   # #     #       #</pre>
 
-            <pre class="ascii-art line-sub" aria-label="MY WIFE">
-███╗   ███╗██╗   ██╗    ██╗    ██╗██╗███████╗███████╗
-████╗ ████║╚██╗ ██╔╝    ██║    ██║██║██╔════╝██╔════╝
-██╔████╔██║ ╚████╔╝     ██║ █╗ ██║██║█████╗  █████╗
-██║╚██╔╝██║  ╚██╔╝      ██║███╗██║██║██╔══╝  ██╔══╝
-██║ ╚═╝ ██║   ██║       ╚███╔███╔╝██║██║     ███████╗
-╚═╝     ╚═╝   ╚═╝        ╚══╝╚══╝ ╚═╝╚═╝     ╚══════╝</pre>
-          </div>
+          <pre class="ascii-line">#   # #### #   #   #   # ####  ###  ####
+##  # #    #   #    # #  #    #   # #   #
+# # # ###  # # #     #   ###  ##### ####
+#  ## #    ## ##     #   #    #   # #  #
+#   # #### #   #     #   #### #   # #   #</pre>
 
-          <div class="divider"></div>
-
-          <p class="letter-message">
-            Happy New Year, love. Thank you for being my favorite person to come home to and for making this past year feel lighter just by being in it.<br /><br />
-            <span class="note-placeholder">[INSERT PERSONAL NOTE HERE — e.g., a favorite memory from 2026 or what you're excited to do together in 2027.]</span>
-          </p>
-
-          <div class="card-signoff">── ✦ ♥ · 2 0 2 7 · ♥ ✦ ──</div>
-        </article>
-
-        <!-- 5 Large, Cleanly Proportioned Photo Cards -->
-        <div class="photo-gallery" aria-label="Our Photos">
-          <div class="photo-card">
-            <div class="photo-frame">
-              <img src="image1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('missing')" />
-              <div class="photo-fallback"><span>♥</span><span>image1.jpg</span></div>
-            </div>
-            <div class="photo-caption">01 · ♥</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-frame">
-              <img src="image2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('missing')" />
-              <div class="photo-fallback"><span>♥</span><span>image2.jpg</span></div>
-            </div>
-            <div class="photo-caption">02 · ♥</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-frame">
-              <img src="image3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('missing')" />
-              <div class="photo-fallback"><span>♥</span><span>image3.jpg</span></div>
-            </div>
-            <div class="photo-caption">03 · ♥</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-frame">
-              <img src="image4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('missing')" />
-              <div class="photo-fallback"><span>♥</span><span>image4.jpg</span></div>
-            </div>
-            <div class="photo-caption">04 · ♥</div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-frame">
-              <img src="image5.jpg" alt="Memory 5" onerror="this.parentElement.classList.add('missing')" />
-              <div class="photo-fallback"><span>♥</span><span>image5.jpg</span></div>
-            </div>
-            <div class="photo-caption">05 · ♥</div>
-          </div>
+          <pre class="ascii-line accent">#   # #   #   #   # # #### ####
+## ##  # #    #   # # #    #
+# # #   #     # # # # ###  ###
+#   #   #     ## ## # #    #
+#   #   #     #   # # #    ####</pre>
         </div>
-      </div>
+
+        <div class="divider"></div>
+
+        <p class="letter-message">
+          Happy New Year, love. Thank you for being my favorite person and making this past year feel lighter just by being in it.<br /><br />
+          <span class="note-placeholder">[INSERT PERSONAL NOTE HERE]</span>
+        </p>
+
+        <div class="card-signoff">── ✦ ♥ · 2 0 2 7 · ♥ ✦ ──</div>
+      </article>
     </section>
 
-    <!-- Bottom Controls -->
     <footer class="bottom-bar">
-      <div class="clock-widget" aria-label="Clock">
+      <div class="clock-widget">
         <div class="clock-face">
           <div class="hand hour" id="hourHand"></div>
           <div class="hand minute" id="minuteHand"></div>
@@ -619,9 +607,7 @@
         <div class="clock-year">2027</div>
       </div>
 
-      <button class="replay-btn" id="replayBtn" type="button" style="visibility: hidden;">
-        ↺ Replay / Close
-      </button>
+      <button class="replay-btn" id="replayBtn" type="button">↺ Replay / Close</button>
     </footer>
   </main>
 
@@ -630,28 +616,73 @@
     const openBtn = document.getElementById("openBtn");
     const tapPill = document.getElementById("tapPill");
     const replayBtn = document.getElementById("replayBtn");
+    const orbitCards = Array.from(document.querySelectorAll(".orbit-card"));
+    const asciiBox = document.getElementById("asciiBox");
+    const asciiLines = Array.from(document.querySelectorAll(".ascii-line"));
+
+    let isOpened = false;
+
+    /* Auto-fit each pure-ASCII line strictly inside the card width */
+    function fitAscii() {
+      const boxWidth = asciiBox.clientWidth - 12;
+      if (boxWidth <= 0) return;
+      asciiLines.forEach((pre) => {
+        const lines = pre.textContent.split("\n");
+        const maxChars = Math.max(...lines.map((l) => l.length));
+        const px = Math.min(11, Math.max(4.5, (boxWidth / (maxChars * 0.62))));
+        pre.style.fontSize = px.toFixed(2) + "px";
+      });
+    }
 
     function openCard() {
+      isOpened = true;
       appShell.classList.add("opened");
-      replayBtn.style.visibility = "visible";
-      launchBurst();
+      setTimeout(fitAscii, 60);
+      launchVolley();
     }
 
     function closeCard() {
+      isOpened = false;
       appShell.classList.remove("opened");
-      replayBtn.style.visibility = "hidden";
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     openBtn.addEventListener("click", openCard);
     tapPill.addEventListener("click", openCard);
     replayBtn.addEventListener("click", closeCard);
+    window.addEventListener("resize", fitAscii);
+
+    /* Smooth 3D Elliptical Orbit */
+    let angle = 0;
+    function tickOrbit() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const rx = isOpened ? Math.min(w * 0.42, 340) : Math.min(w * 0.36, 220);
+      const ry = isOpened ? Math.min(h * 0.33, 250) : Math.min(h * 0.22, 145);
+
+      angle += isOpened ? 0.0065 : 0.0095;
+
+      orbitCards.forEach((card, i) => {
+        const theta = angle + (i * Math.PI * 2) / orbitCards.length;
+        const x = Math.cos(theta) * rx;
+        const y = Math.sin(theta) * ry;
+        const depth = (Math.sin(theta) + 1) / 2; // 0 (back) -> 1 (front)
+        const scale = isOpened ? 0.78 + depth * 0.26 : 0.72 + depth * 0.32;
+        const opacity = 0.45 + depth * 0.55;
+        const zIndex = depth > 0.5 ? 14 : 4;
+
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+        card.style.opacity = opacity.toFixed(2);
+        card.style.zIndex = zIndex;
+      });
+
+      requestAnimationFrame(tickOrbit);
+    }
+    tickOrbit();
 
     /* Live Clock */
     const hourHand = document.getElementById("hourHand");
     const minuteHand = document.getElementById("minuteHand");
     const secondHand = document.getElementById("secondHand");
-
     function updateClock() {
       const now = new Date();
       const s = now.getSeconds();
@@ -664,74 +695,95 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    /* Lightweight ASCII Fireworks Background */
+    /* Multi-Stage ASCII Fireworks + Floating Sparkles */
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
-    let width = 0, height = 0;
-    const particles = [];
-    const glyphs = ["*", "+", "✦", "♥", "·", "✧"];
-    const colors = ["#ff2a55", "#ff6699", "#ffb3cc", "#fff0f5", "#dc143c"];
+    let cw = 0, ch = 0;
+    const sparks = [];
+    const rockets = [];
+    const glyphs = ["*", "+", "✦", "♥", "✧", "·"];
+    const palette = ["#ff2a55", "#ff6699", "#ffb3cc", "#fff0f5", "#dc143c"];
 
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    function resizeFx() {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
     }
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    resizeFx();
+    window.addEventListener("resize", resizeFx);
 
-    function spawnFirework(x, y) {
-      const count = 20;
+    function explode(x, y) {
+      const count = 26;
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.2 + Math.random() * 2.6;
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          life: 45 + Math.random() * 25,
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.4 + Math.random() * 3.1;
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed,
+          life: 48 + Math.random() * 26,
+          maxLife: 74,
           glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 10 + Math.random() * 8
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: 11 + Math.random() * 8
         });
       }
     }
 
-    function launchBurst() {
-      spawnFirework(width * 0.25, height * 0.25);
-      spawnFirework(width * 0.75, height * 0.22);
-      setTimeout(() => spawnFirework(width * 0.5, height * 0.18), 260);
+    function launchRocket(tx) {
+      rockets.push({
+        x: tx ?? cw * (0.15 + Math.random() * 0.7),
+        y: ch + 10,
+        targetY: ch * (0.14 + Math.random() * 0.30),
+        vy: -(7 + Math.random() * 3),
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+
+    function launchVolley() {
+      launchRocket(cw * 0.25);
+      setTimeout(() => launchRocket(cw * 0.75), 180);
+      setTimeout(() => launchRocket(cw * 0.5), 360);
     }
 
     setInterval(() => {
-      if (appShell.classList.contains("opened")) {
-        spawnFirework(width * (0.15 + Math.random() * 0.7), height * (0.12 + Math.random() * 0.35));
-      }
-    }, 1800);
+      launchRocket();
+      if (isOpened) launchRocket();
+    }, 1700);
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
+    function renderFx() {
+      ctx.clearRect(0, 0, cw, ch);
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+        ctx.fillStyle = r.color;
+        ctx.font = '14px "Courier New", monospace';
+        ctx.fillText("│", r.x, r.y);
+        if (r.y <= r.targetY) {
+          explode(r.x, r.y);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.03;
+        p.vy += 0.04;
         p.life -= 1;
-        p.alpha = Math.max(0, p.life / 70);
         if (p.life <= 0) {
-          particles.splice(i, 1);
+          sparks.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = p.alpha;
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
         ctx.fillStyle = p.color;
         ctx.font = `${p.size}px "Courier New", monospace`;
         ctx.fillText(p.glyph, p.x, p.y);
       }
       ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
+      requestAnimationFrame(renderFx);
     }
-    animate();
+    renderFx();
   </script>
 </body>
 </html>
