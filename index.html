@@ -12,7 +12,7 @@
       --pink: #ff6699;
       --blush: #ffb3cc;
       --white: #fff0f5;
-      --border: rgba(255, 102, 153, 0.52);
+      --border: rgba(255, 102, 153, 0.55);
     }
 
     * {
@@ -32,7 +32,6 @@
       touch-action: manipulation;
     }
 
-    /* Ambient Diagonal Shimmer Beams */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -51,7 +50,6 @@
       to { opacity: 1; }
     }
 
-    /* ASCII Fireworks & Bubbles Canvas */
     #fxCanvas {
       position: fixed;
       inset: 0;
@@ -61,7 +59,6 @@
       z-index: 1;
     }
 
-    /* Main App Container */
     .app-shell {
       position: relative;
       z-index: 2;
@@ -71,21 +68,20 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 12px 16px;
+      padding: 14px 14px 18px;
       overflow: hidden;
     }
 
-    /* Top Lace Header */
     .top-bar {
       width: 100%;
       text-align: center;
       position: relative;
-      z-index: 20;
+      z-index: 25;
       flex-shrink: 0;
     }
 
     .lace-line {
-      font-size: clamp(9px, 2.5vw, 12px);
+      font-size: clamp(10px, 2.4vw, 13px);
       letter-spacing: 0.14em;
       color: var(--pink);
       opacity: 0.85;
@@ -94,68 +90,51 @@
     }
 
     .header-title {
-      margin-top: 4px;
-      font-size: clamp(12px, 3.6vw, 17px);
+      margin-top: 5px;
+      font-size: clamp(14px, 3.6vw, 20px);
       font-weight: 700;
       letter-spacing: 0.2em;
       color: var(--blush);
       text-shadow: 0 0 12px rgba(255, 42, 85, 0.85);
     }
 
-    /* Clinking ASCII Champagne Flutes */
     .flutes-row {
       position: fixed;
-      top: 46px;
+      top: 52px;
       left: 0;
       width: 100%;
       display: flex;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 18px;
       pointer-events: none;
       z-index: 3;
     }
 
     .flute {
       white-space: pre;
-      font-size: clamp(7px, 2vw, 10px);
+      font-size: clamp(8px, 1.8vw, 11px);
       line-height: 1.05;
       color: var(--blush);
       text-shadow: 0 0 8px rgba(255, 102, 153, 0.75);
       opacity: 0.88;
     }
 
-    .flute.left {
-      transform-origin: bottom center;
-      animation: tiltLeft 3.4s ease-in-out infinite;
-    }
+    .flute.left { transform-origin: bottom center; animation: tiltLeft 3.4s ease-in-out infinite; }
+    .flute.right { transform-origin: bottom center; animation: tiltRight 3.4s ease-in-out infinite; }
 
-    .flute.right {
-      transform-origin: bottom center;
-      animation: tiltRight 3.4s ease-in-out infinite;
-    }
+    @keyframes tiltLeft { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+    @keyframes tiltRight { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-6deg); } }
 
-    @keyframes tiltLeft {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(6deg); }
-    }
-
-    @keyframes tiltRight {
-      0%, 100% { transform: rotate(4deg); }
-      50% { transform: rotate(-6deg); }
-    }
-
-    /* Center Stage (Envelope + Card + Orbiting Photos) */
+    /* Center Stage — strictly centered with absolute positioning for both states */
     .stage {
       position: relative;
       flex: 1;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       z-index: 5;
     }
 
-    /* Orbit Layer */
     .orbit-layer {
       position: absolute;
       inset: 0;
@@ -167,12 +146,12 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(76px, 21vw, 118px);
+      width: clamp(88px, 16vw, 138px);
       background: rgba(20, 5, 12, 0.94);
       border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 5px 5px 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 42, 85, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 42, 85, 0.35);
       transform-origin: center center;
       will-change: transform, opacity;
       pointer-events: auto;
@@ -202,7 +181,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: clamp(8px, 2.2vw, 10px);
+      font-size: clamp(9px, 1.8vw, 11px);
       color: var(--blush);
       text-align: center;
       padding: 4px;
@@ -214,15 +193,16 @@
     .orbit-cap {
       margin-top: 4px;
       text-align: center;
-      font-size: clamp(8px, 2vw, 9.5px);
+      font-size: clamp(9px, 1.6vw, 10px);
       letter-spacing: 0.12em;
       color: var(--pink);
     }
 
-    /* Closed Envelope */
+    /* Dead-center Envelope */
     .envelope-wrap {
+      grid-area: 1 / 1;
       position: relative;
-      z-index: 10;
+      z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -233,27 +213,25 @@
     .app-shell.opened .envelope-wrap {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.85);
-      position: absolute;
+      transform: scale(0.8);
     }
 
     .envelope-btn {
       position: relative;
-      width: min(76vw, 310px);
+      width: min(74vw, 330px);
       aspect-ratio: 16 / 10.5;
       border-radius: 14px;
       border: 2px solid var(--pink);
       background: linear-gradient(155deg, #c21134 0%, #8f0a25 58%, #560516 100%);
       box-shadow:
-        0 0 34px rgba(220, 20, 60, 0.55),
-        inset 0 0 20px rgba(255, 179, 204, 0.22);
+        0 0 36px rgba(220, 20, 60, 0.55),
+        inset 0 0 22px rgba(255, 179, 204, 0.22);
       cursor: pointer;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease;
       animation: floatEnv 3.6s ease-in-out infinite;
     }
 
@@ -276,15 +254,15 @@
     .wax-seal {
       position: relative;
       z-index: 2;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ff99bb, #dc143c 65%, #7d0820 100%);
       border: 2px solid var(--blush);
       box-shadow: 0 0 24px rgba(255, 102, 153, 0.95);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 25px;
       color: var(--white);
       margin-top: 10px;
       animation: pulseSeal 1.9s infinite ease-in-out;
@@ -299,7 +277,7 @@
       position: relative;
       z-index: 2;
       margin-top: 12px;
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.18em;
       color: var(--blush);
       background: rgba(7, 4, 8, 0.55);
@@ -309,7 +287,7 @@
     }
 
     .tap-pill {
-      padding: 10px 22px;
+      padding: 10px 24px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: rgba(25, 7, 15, 0.85);
@@ -321,24 +299,25 @@
       box-shadow: 0 0 18px rgba(220, 20, 60, 0.4);
     }
 
-    /* Opened Letter Card */
+    /* Dead-center Letter Card (overlaps grid cell 1/1 so it never pushes the envelope!) */
     .letter-card {
+      grid-area: 1 / 1;
       position: relative;
-      z-index: 12;
-      width: min(88vw, 430px);
-      background: linear-gradient(165deg, rgba(42, 8, 22, 0.94), rgba(14, 3, 9, 0.96));
+      z-index: 14;
+      width: min(86vw, 440px);
+      background: linear-gradient(165deg, rgba(42, 8, 22, 0.95), rgba(14, 3, 9, 0.97));
       border: 1.5px solid var(--pink);
       border-radius: 18px;
-      padding: 16px 14px 18px;
+      padding: 18px 16px 20px;
       box-shadow:
-        0 0 38px rgba(220, 20, 60, 0.5),
+        0 0 40px rgba(220, 20, 60, 0.5),
         inset 0 0 22px rgba(255, 102, 153, 0.15);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       opacity: 0;
-      transform: scale(0.75) translateY(18px);
+      transform: scale(0.75) translateY(16px);
       pointer-events: none;
       transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.08);
     }
@@ -350,19 +329,18 @@
     }
 
     .card-kicker {
-      font-size: clamp(9px, 2.4vw, 11px);
+      font-size: clamp(9.5px, 2.2vw, 11.5px);
       letter-spacing: 0.2em;
       color: var(--blush);
       text-align: center;
     }
 
-    /* Sharp, 3-Line Pure ASCII Title (Auto-scaled by JS) */
     .ascii-box {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 0;
       overflow: hidden;
     }
@@ -371,7 +349,7 @@
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
       white-space: pre;
-      line-height: 1;
+      line-height: 1.02;
       text-align: center;
       color: var(--blush);
       text-shadow:
@@ -380,9 +358,7 @@
       font-size: 8px;
     }
 
-    .ascii-line.accent {
-      color: var(--pink);
-    }
+    .ascii-line.accent { color: var(--pink); }
 
     .divider {
       width: 82%;
@@ -392,8 +368,8 @@
 
     .letter-message {
       text-align: center;
-      font-size: clamp(11.5px, 3vw, 13.5px);
-      line-height: 1.58;
+      font-size: clamp(12px, 2.6vw, 14px);
+      line-height: 1.6;
       color: var(--white);
       padding: 0 4px;
     }
@@ -404,19 +380,18 @@
     }
 
     .card-signoff {
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.2em;
       color: var(--pink);
     }
 
-    /* Bottom Bar */
     .bottom-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
-      z-index: 20;
+      z-index: 25;
       flex-shrink: 0;
     }
 
@@ -512,7 +487,6 @@
     </header>
 
     <section class="stage" id="stage">
-      <!-- 5 Orbiting Polaroids -->
       <div class="orbit-layer" id="orbitLayer">
         <div class="orbit-card">
           <div class="orbit-frame">
@@ -551,7 +525,6 @@
         </div>
       </div>
 
-      <!-- Closed Red Envelope -->
       <div class="envelope-wrap">
         <button class="envelope-btn" id="openBtn" type="button" aria-label="Open card">
           <div class="envelope-flap"></div>
@@ -561,7 +534,6 @@
         <button class="tap-pill" id="tapPill" type="button">♥ TAP / CLICK TO OPEN ♥</button>
       </div>
 
-      <!-- Revealed Letter Card -->
       <article class="letter-card" id="letterCard">
         <div class="card-kicker">══ ✦ ♥ FOR MY ONE &amp; ONLY · 2027 ♥ ✦ ══</div>
 
@@ -619,17 +591,17 @@
     const orbitCards = Array.from(document.querySelectorAll(".orbit-card"));
     const asciiBox = document.getElementById("asciiBox");
     const asciiLines = Array.from(document.querySelectorAll(".ascii-line"));
+    const letterCard = document.getElementById("letterCard");
 
     let isOpened = false;
 
-    /* Auto-fit each pure-ASCII line strictly inside the card width */
     function fitAscii() {
       const boxWidth = asciiBox.clientWidth - 12;
       if (boxWidth <= 0) return;
       asciiLines.forEach((pre) => {
         const lines = pre.textContent.split("\n");
         const maxChars = Math.max(...lines.map((l) => l.length));
-        const px = Math.min(11, Math.max(4.5, (boxWidth / (maxChars * 0.62))));
+        const px = Math.min(11, Math.max(4.8, boxWidth / (maxChars * 0.62)));
         pre.style.fontSize = px.toFixed(2) + "px";
       });
     }
@@ -650,25 +622,32 @@
     tapPill.addEventListener("click", openCard);
     replayBtn.addEventListener("click", closeCard);
     window.addEventListener("resize", fitAscii);
+    fitAscii();
 
-    /* Smooth 3D Elliptical Orbit */
     let angle = 0;
     function tickOrbit() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const rx = isOpened ? Math.min(w * 0.42, 340) : Math.min(w * 0.36, 220);
-      const ry = isOpened ? Math.min(h * 0.33, 250) : Math.min(h * 0.22, 145);
+      const cardW = letterCard.offsetWidth || 340;
+      const cardH = letterCard.offsetHeight || 280;
 
-      angle += isOpened ? 0.0065 : 0.0095;
+      const rx = isOpened
+        ? Math.min(w * 0.44, cardW * 0.5 + 145)
+        : Math.min(w * 0.36, 250);
+      const ry = isOpened
+        ? Math.min(h * 0.34, cardH * 0.5 + 115)
+        : Math.min(h * 0.24, 175);
+
+      angle += isOpened ? 0.006 : 0.009;
 
       orbitCards.forEach((card, i) => {
         const theta = angle + (i * Math.PI * 2) / orbitCards.length;
         const x = Math.cos(theta) * rx;
         const y = Math.sin(theta) * ry;
-        const depth = (Math.sin(theta) + 1) / 2; // 0 (back) -> 1 (front)
-        const scale = isOpened ? 0.78 + depth * 0.26 : 0.72 + depth * 0.32;
-        const opacity = 0.45 + depth * 0.55;
-        const zIndex = depth > 0.5 ? 14 : 4;
+        const depth = (Math.sin(theta) + 1) / 2;
+        const scale = isOpened ? 0.8 + depth * 0.22 : 0.75 + depth * 0.28;
+        const opacity = 0.55 + depth * 0.45;
+        const zIndex = depth > 0.5 ? 18 : 4;
 
         card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
         card.style.opacity = opacity.toFixed(2);
@@ -679,7 +658,6 @@
     }
     tickOrbit();
 
-    /* Live Clock */
     const hourHand = document.getElementById("hourHand");
     const minuteHand = document.getElementById("minuteHand");
     const secondHand = document.getElementById("secondHand");
@@ -695,7 +673,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    /* Multi-Stage ASCII Fireworks + Floating Sparkles */
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     let cw = 0, ch = 0;
